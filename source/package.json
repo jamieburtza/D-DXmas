@@ -1,0 +1,13 @@
+{
+ "name": "forgotten-oath",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "@electric-sql/pglite": "*",
+  "esbuild": "^0.28.2",
+  "three": "^0.188.0"
+ },
+ "scripts": {
+  "figures": "esbuild hero3d.src.js --bundle --minify --format=esm --outfile=../site/hero3d.js"
+ }
+}

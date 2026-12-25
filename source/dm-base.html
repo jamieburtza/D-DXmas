@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Forgotten Oath</title>
+<meta name="claude:search" content="A phone and laptop companion for running a one-evening fantasy dungeon adventure for four heroes. The Dungeon Master leads players through seven illustrated scenes, each set in a different room of the house with a riddle hunt for a household object, using private notes, shows the table read-aloud text and puzzle handouts, tracks health chips and monster health, sells hints and runs timers. A full-screen backdrop mode shows each scene with drifting snow or embers. A guided fight mode says whose turn it is, what to roll and what happens next. An examples tab shows how each level could play out, with dice rolls. Looks clean and wintry, in snow white, mountain slate blue and torchlight copper, with realistic mountain and cavern scenes. Similar to a tabletop RPG one-shot or DM screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eff3f5;--deep:#fff;--up:#fff;--line:#a3b5c1;--ink:#14212c;--head:#a3431a;--ice:#1b3a51;--hot:#b04a1c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Inter,system-ui,sans-serif;letter-spacing:-.025em;font-weight:700;line-height:1.08;margin:0}h1{font-size:clamp(32px,7vw,44px)}h2{font-size:25px}h3{font-size:19px;margin:22px 0 6px;color:var(--head)}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin-bottom:6px}
+button{font:700 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--up);color:var(--ink);cursor:pointer}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #0b6f8a;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+main{max-width:760px;margin:auto;padding-bottom:96px}.pad{padding:18px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+ol.run li::marker{font-weight:700;color:var(--head)}.fight{border:2px solid var(--hot);background:var(--up)}.fight .big{font-size:26px}.say{font-style:italic}.need{font-size:20px;font-weight:700}
+:root{--fine:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%20seed%3D%274%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.1%200%200%200%200%20.22%200%200%200%200%20.32%20.5%200%200%200%20-.2%27/%3E%3C/filter%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");--fib:radial-gradient(ellipse at 50% 40%,#0000 55%,#1b3a5126 100%)}
+body{background-image:var(--fine),var(--fib);background-attachment:scroll,fixed}.box,nav,.hand,#bpan,button:not(.go):not([aria-current=true]),dialog{background-image:var(--fine)}#table>div{min-height:100%}#table{background-image:var(--fine),var(--fib)}
+.box{border:1px solid #a3b5c180;border-radius:14px;box-shadow:inset 0 1px #fff6,0 1px 3px #1b3a5126}button{border-radius:10px}.hand,#bpan{border-radius:14px!important;outline:0!important}
+.art{padding:0 16px}.art img,#art img{border-radius:18px!important;outline:0!important;border:1px solid var(--line);box-shadow:0 6px 20px #1b3a5140}@media(min-width:960px){#art{padding:0;margin:4px 0}}#tart{padding-top:16px}
+#steps small{display:none}.where{font-weight:700;color:var(--head)}@media(min-width:960px){#steps button{padding:5px 4px;line-height:1.25}#steps small{display:block;font-size:13px;font-weight:500}}
+h1,h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;letter-spacing:0}.st h2,.side h3,.next h3,.hand h3,#bpan h3{font-family:Cinzel,Georgia,serif;letter-spacing:.01em}
+.sig{display:block;fill:none;stroke:currentColor;stroke-width:1.6}.spin{transform-origin:50px 50px;animation:turn 120s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.code{display:flex;flex-wrap:wrap;gap:8px 18px}.code .w{display:inline-flex;gap:3px}.code i{font:700 22px/1 Cinzel,Georgia,serif;display:grid;place-items:center;width:30px;height:38px;background:#1b3a51;color:#fff;clip-path:polygon(50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 18%)}#bpan .code i{width:52px;height:64px;font-size:34px}.abc{letter-spacing:.12em;font-weight:500}
+#wm{position:fixed;right:-160px;bottom:-160px;width:620px;color:#1b3a51;opacity:.07;pointer-events:none;z-index:-1}
+#head{padding:16px 16px 0}#head p{margin:4px 0 12px}.kick{display:flex;gap:12px;align-items:center}.kick .sig{width:62px;color:var(--hot);flex:none}
+.know{border-left:0;background:#1b3a51;color:#fff;border-radius:14px;padding:14px 16px;margin:0 16px 16px}.know b{color:#ffc79f}
+.flow{display:grid;gap:14px;padding:0 16px}.st{background:#fff;border:1px solid #a3b5c180;border-radius:14px;padding:16px;box-shadow:0 1px 3px #1b3a5126;display:flex;flex-direction:column}.st>header{display:flex;gap:12px;align-items:center;margin-bottom:10px}.st h2{font-size:20px}.st h3{font-size:16px;margin:14px 0 4px}
+.num{flex:none;width:44px;height:44px;display:grid;place-items:center;position:relative;font:700 17px Cinzel,Georgia,serif;color:#1b3a51}.num::before,.num::after{content:"";position:absolute;inset:7px;border:1.6px solid var(--hot)}.num::after{transform:rotate(45deg)}
+.st.now{border:2px solid var(--hot);box-shadow:0 6px 22px #b04a1c2e}.st.did>div{display:none}.st.did{background:#ffffff80}.st.did header{margin:0}.st>footer{margin-top:auto;padding-top:12px}.st.did>footer{padding-top:8px}
+.say2{font-size:18px;line-height:1.5;border-radius:10px;background:#eff3f5;padding:12px 14px;margin:0 0 10px}.say2 p:last-child{margin:0}.st .hand{margin:0 0 12px;background:#eff3f5}.dg{display:grid;gap:0 24px}
+.side{padding:16px}.next{margin:22px 16px 0;padding:20px;border-radius:14px;background:#1b3a51;color:#fff}.next h2{font-size:26px;margin-bottom:6px}.next h3{color:#ffc79f;margin-top:12px}.next .cols{display:grid;gap:4px 28px}
+.die{border-radius:4px}.die.tb{clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);padding:2px 14px}.die.co,.die.no{border-radius:20px}
+#bsig{position:absolute;left:50%;top:44%;width:min(78vh,78vw);transform:translate(-50%,-50%);color:#fff;opacity:.13;pointer-events:none}
+@media(min-width:760px){.dg{grid-template-columns:1fr 1fr}.next .cols{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:960px){html main{max-width:1680px}html #story:not([hidden]){grid-template-columns:220px minmax(0,1fr) 290px;grid-template-rows:auto auto auto auto 1fr;column-gap:20px;align-content:start}html #steps{grid-row:1}html #art{grid-column:1;grid-row:2}html #head{grid-column:2/-1;grid-row:2;padding:6px 0 0}.know{grid-column:1/-1;grid-row:3;margin:14px 0}.flow{grid-column:1/3;grid-row:4;padding:0;grid-template-columns:1fr 1fr}.st.w{grid-column:1/-1}.side{grid-column:3;grid-row:4/6;padding:0;position:sticky;top:76px;align-self:start}.side .box:first-child{margin-top:0}.next{grid-column:1/3;grid-row:5;margin:22px 0 0}html #party,html #rules,html #examples{max-width:1320px;margin:auto}}
+@media(min-width:1500px){.flow{grid-template-columns:repeat(3,1fr)}.w .dg{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<style>
+.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.read{font-size:19px;line-height:1.5}.hand{background:var(--up);color:#14212c;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;border-radius:2px;padding:16px;margin:16px 0}.hand h3{color:#a3431a;margin-top:0}.code{font:700 25px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:break-word}
+#steps{display:flex;gap:6px;padding:10px 16px 0}#steps button{flex:1;padding:0;min-height:44px}#steps [aria-current=true]{background:var(--ice);color:#fff}
+.box{background:var(--deep);border-radius:10px;padding:14px;margin:14px 0}.box h3{margin-top:0}.die{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:700;background:#1b3a51;color:#fff}.die.tb{background:#b04a1c}.die.co{background:#fff;color:#14212c;border:2px solid #14212c}.die.co::before{content:"";display:inline-block;width:30px;height:9px;margin-right:6px;background:radial-gradient(circle at 4px 50%,#d02b20 4px,#0000 4.5px),radial-gradient(circle at 15px 50%,#dfe7ec 4px,#0000 4.5px),radial-gradient(circle at 26px 50%,#f0b90b 4px,#0000 4.5px)}.die.no{background:#dfe7ec;color:#14212c}.use{border-top:1px solid #a3b5c180;padding:10px 0}.use p{margin:4px 0 0}.ex{scroll-margin-top:64px;padding:26px 0;border-top:1px solid var(--line)}.ln{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;margin:8px 0;max-width:820px}.ln b{color:var(--head)}.out{display:grid;gap:10px;margin-top:16px}@media(min-width:760px){.out{grid-template-columns:repeat(3,1fr)}}.out .box{margin:0}
+.big{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--deep);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}nav button{flex:1;padding-inline:4px;max-width:220px}nav [aria-current=true]{background:var(--ice);color:#fff}
+.hero{border-top:1px solid var(--line);padding:16px 0}.chips{display:flex;gap:6px;margin:8px 0}.chips i{width:28px;height:28px;border-radius:50%;border:3px dashed var(--line)}.chips i.on{background:#e88aa2;border-color:#a84a64}
+#table{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:5}#table>div{max-width:760px;margin:auto}
+dialog{background:var(--up);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:min(420px,92vw)}dialog::backdrop{background:#0009}
+
+.strip{display:grid;grid-template-columns:1fr auto auto auto;gap:6px 8px;align-items:center}.strip b:nth-of-type(2n){min-width:42px;text-align:center}.strip button{width:48px;padding:0;font-size:20px}
+@media(min-width:960px){
+ body{display:flex;flex-direction:column;height:auto;min-height:100%}nav{order:-1;position:sticky;top:0;bottom:auto;z-index:2;border:0;border-bottom:1px solid var(--line);padding:8px}
+ main{max-width:1320px;width:100%;padding-bottom:40px}
+ #story:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:36px;padding:0 28px}
+ #steps{grid-column:1/-1;padding:16px 0 6px}#scene{display:contents}#art{grid-column:1;grid-row:2}#art img{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px}#art{margin:4px}.l{grid-column:1;grid-row:3;padding-top:18px}.r{grid-column:2;grid-row:2/4}
+ #heroes{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}#rules{columns:2;column-gap:48px}#rules h1{column-span:all}#rules h3{break-after:avoid}
+}
+#drop{position:fixed;inset:0;z-index:6;overflow:hidden;background:#08131c;color:#fff}#bart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 50s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.12)}}
+#drop.idle{cursor:none}#bbar{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .4s}#drop.idle #bbar{opacity:0}
+#bcap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#0000,#08131cd9 45%,#08131cf2);text-shadow:0 2px 8px #000;padding:clamp(60px,8vw,110px) clamp(18px,4vw,64px) clamp(16px,2.4vw,30px);display:flex;flex-wrap:wrap;gap:4px 40px;align-items:baseline;justify-content:space-between}
+#bcap h1{font-size:clamp(36px,5.4vw,84px)}#bcap p{font-size:clamp(19px,2.2vw,32px);margin:0}#bclk{font-size:clamp(34px,5vw,72px)}
+#bpan{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:min(1000px,92vw);max-height:calc(100% - 250px);overflow:auto;background-color:#fff;color:#14212c;border:1px solid #a3b5c1;outline:1px solid #a98a4f;outline-offset:-9px;border-radius:2px;padding:clamp(18px,3vw,40px)}#bpan .read,#bpan li,#bpan p{font-size:clamp(19px,2vw,28px);line-height:1.4}#bpan h3{font-size:clamp(22px,2.4vw,34px);margin-top:0}#bpan .code{font-size:clamp(24px,3.4vw,48px)}
+#bits i{position:absolute;top:-20px;width:9px;height:9px;border-radius:50%;background:#fff;opacity:.8;animation:fall 14s linear infinite}#bits.hot i{top:auto;bottom:-20px;background:#ffb27a;animation-name:rise}
+@keyframes fall{to{transform:translate(60px,110vh)}}@keyframes rise{to{transform:translate(40px,-110vh);opacity:0}}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<main>
+<section id="story"><div id="steps" aria-label="Scenes"></div><div class="art" id="art" style="margin-top:10px"></div><div id="head"></div><div id="scene"></div></section>
+<section id="party" class="pad" hidden><h1>The party</h1><p>Five chips each. The app and the real chips should match.</p><div class="box"><h3>Chapters</h3><div id="chap"></div></div><div id="heroes"></div><div class="row"><button id="undo">Undo last change</button><button id="full">Restore everyone to 5</button><button id="reset">Start a new game</button></div></section>
+<section id="games" class="pad" hidden><h1>The games</h1><p>Every real game and object for tonight, in the order you’ll use them. Answers are in here, so keep this tab to yourself.</p><div id="gl"></div></section>
+<section id="market" class="pad" hidden><h1>The market</h1><p>Everyone starts with 10 gold. Hand out more whenever they earn it: about 5 each after every stage works well.</p><div class="mk"><div><div class="box"><h3>Gold</h3><div id="mkp"></div></div>__FIGBOX__</div><div><h3>Shop for a hero</h3><p>Players buy on their own phones. Use this for Jamison, or to buy something for someone.</p><div class="row" id="mkw"></div><p id="mkm" role="status" style="font-weight:700;min-height:1.6em;margin:10px 0 0"></p><div id="mks"></div></div></div></section>
+<section id="examples" class="pad" hidden><h1>How each level could play out</h1><p>These are samples, not scripts. Your players will surprise you. The answers are in here, so keep this tab to yourself.</p>
+<div class="box"><h3>Which die, when?</h3>
+<div class="use"><span class="die no">No roll</span><p>Talking, looking, easy actions and puzzles. It just happens.</p></div>
+<div class="use"><span class="die">1–6 die</span><p>A player tries something risky. They add the attribute that fits. You name the number to match or beat: 6, or 7 if it is very hard.</p></div>
+<div class="use"><span class="die tb">Take/Boom</span><p>Only straight after a failed 1–6 roll, and only if the player chooses to. Take: it works. Boom: it fails and costs a chip.</p></div>
+<div class="use"><span class="die co">Colour die</span><p>Only in the two fights. You roll it after every hero's turn. Red: that hero loses a chip. White: nothing. Yellow: the next hero adds 1.</p></div></div><div id="exl"></div></section>
+<section id="rules" class="pad" hidden>
+<h1>How to run it</h1>
+<h3>How to read each scene</h3><p>Follow the numbered steps from left to right, then down. The step you are on has a copper border. Press <b>Done</b> and the app moves you to the next one. The dark band at the bottom tells you what to prepare for the next place.</p>
+<h3>Your whole job, in four steps</h3><ol class="run"><li><b>Describe</b> what they see. Read the text aloud.</li><li><b>Ask</b> "What do you do?" Then wait.</li><li><b>Decide.</b> Easy or harmless: it just happens. Risky: they roll.</li><li><b>Tell</b> them what changed. Go back to step 2.</li></ol>
+<h3>An example</h3><p><b>Georgie:</b> "I creep past the guard."<br><b>You:</b> "Risky. That's Cunning, and you need 6."<br><b>Georgie:</b> "I got a 3, plus my 3 is 6."<br><b>You:</b> "You slip by without a sound. The passage ahead is warm. What do you do?"</p>
+<h3>No voices needed</h3><p>Read a character's words in your normal voice, or just report them: "Osric says the dragon eats memories." Slow down and pause instead. A quiet pause does more than an accent.</p>
+<h3>When you don't know the answer</h3><ul><li>"Yes, and it costs you something."</li><li>"You can try. Tell me how."</li><li>"What does your hero think is behind this?" Then use their idea.</li></ul>
+<h3>Fights</h3><p>Go to the Fight step in scene 3 or 6 and press <b>Start the fight</b>. The app gives each turn in order, tells you what to ask and roll, and keeps every score.</p>
+<h3>Your house is the map</h3><ol class="run" id="route"></ol><p>In each room, the group has one minute to solve a riddle and find a real object. Each one they find becomes a relic that adds 1 to any one roll. If nobody finds it in a minute, move on.</p>
+<h3>Drinks</h3><p>There are four drinking moments: a sip at the start, one after the first fight, a toast if they make a deal at the end, and a last glass. Any drink counts, and nobody loses anything by choosing a soft one.</p>
+<h3>Before you start</h3><p>The <b>Games</b> tab lists every object for the chapter you’re playing, and the stage that uses it.</p>
+<ul><li>20 pink chips for the heroes, 5 each. This app tracks monster health.</li><li>Lay out the objects from the Games tab.</li><li>Put the darts by the board in the braai room.</li><li>Turn off your phone's auto-lock.</li></ul>
+<h3>Trying something risky</h3>
+<p>Say what you do. The DM picks the attribute that fits: <b>Might</b> for strength, <b>Cunning</b> for stealth, locks and searching, <b>Magic</b> for spells and lore, <b>Heart</b> for courage, charm and calm.</p><p>Roll the 1–6 die and add that attribute. Match or beat the number to succeed. Most things are 6, and very hard things are 7. Monsters have their own number, which can change during the fight. A 6 on the die always works.</p><p>Press <b>Roll for this</b> beside any risky action. Tap the hero, then the number on the real die, or let the app roll. It does the sum and shows it on every phone.</p>
+<h3>Pushing your luck</h3><p>If you fail, you may roll Take/Boom. Take: you succeed after all. Boom: you still fail and lose a chip.</p>
+<h3>Fighting</h3><p>Heroes act one at a time. An attack is die plus attribute against the monster's number. Matching or beating it removes 1 health. On each turn:</p><ol class="run"><li><b>The enemy gives a warning.</b> Read it aloud. It hides an opening for two attributes.</li><li><b>The hero picks one:</b><br><b>Strike:</b> roll to hit. If the attribute fits the opening, the hit removes 1 extra health.<br><b>Guard:</b> no roll. It blocks the next Red, whoever it is aimed at.<br><b>Set up a friend:</b> no roll. The next hero adds 1, and their hit removes 1 extra health.</li><li><b>They say how they do it.</b> One sentence is plenty.</li></ol><p>Extras add up, but no hit removes more than 3. After every hero's turn, the DM rolls the colour die for the monster:</p>
+<ul><li><b>Red:</b> it hits. The hero who just acted loses a chip.</li><li><b>White:</b> it misses.</li><li><b>Yellow:</b> it stumbles. The next hero adds 1.</li></ul>
+<h3>Knocked out</h3><p>At zero chips you are down, not dead. A friend spends a turn to bring you back with 2. If everyone falls, you all wake with 3 chips and the monster gets back 3 health.</p>
+<h3>Puzzles and calling for help</h3><p>The app picks a leader at random. They start alone. Each friend they call in costs the leader 1 chip. Hints also cost 1 chip. Nobody can spend their last chip.</p>
+<h3>Jamie's two jobs</h3><p>Jamie runs the world and plays Brother Jamison. He knows the answers, so Jamison fights, heals and talks, but never helps with a puzzle or casts the deciding vote.</p>
+</section></main>
+<nav><button data-t="story">Story</button><button data-t="party">Party</button><button data-t="games">Games</button><button data-t="market">Market</button><button data-t="examples">Examples</button><button data-t="rules">Rules</button></nav>
+<div id="table" hidden><div><div class="art" id="tart"></div><div class="pad" id="ttext"></div><div class="pad"><button id="back">Back to DM notes</button></div></div></div>
+<div id="drop" hidden><div id="bart"></div><div id="bsig" aria-hidden="true"></div><div id="bits" aria-hidden="true"></div><div id="bcap"><div><h1 id="bname"></h1><p id="bgoal"></p></div><span class="big" id="bclk"></span></div><div id="bpan" tabindex="0" hidden></div>
+<div id="bbar"><button data-b="prev">Previous</button><button data-b="next">Next</button><button data-b="text">Story text</button><button data-b="rid">Riddle</button><button data-b="hand">Puzzle</button><button data-b="time">Timer</button><button data-b="full">Full screen</button><button data-b="exit">Exit backdrop</button></div></div>
+<button id="meb" aria-haspopup="dialog"></button>
+<dialog id="me" aria-labelledby="men"><div class="meh"><div><h2 id="men">Brother Jamison</h2><p id="mer">Healer, played by you</p></div><button id="mex">Close</button></div><div class="meg"><div id="mei"></div><div id="mef"></div></div></dialog>
+<dialog id="dlg"><h3 id="dt" style="margin-top:0"></h3><div class="row" id="db"></div></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const ALT=['A snowbound village beneath a dark mountain','A vast stone gate with five empty niches, lit by torches','A giant armoured guardian in a pillared hall','A broken stone bridge above a river of fire','A camp in a sealed cave around a smoking brazier','The eye of an ancient dragon','The village at dawn, with light burning at the mountain’s peak'];
+let A=ALT.map((t,i)=>`<img src="img/${i}.jpg" alt="${t}">`);
+let S=[
+{n:'Harrowmere',m:20,read:`In the mountain village of Harrowmere, people are forgetting. It began with small things: a song, a street. Now mothers wake beside children they do not know, and yesterday the baker walked into the snow because he had forgotten what cold was.|Elder Osric has called for heroes, and four have come. "There is a dragon under the mountain," he says. "Veyra. She eats memories. By dawn there will be nobody left here who knows their own name. Go down. End it." He looks at each of you a moment too long.`},
+{n:'The liar’s gate',m:25,read:`The tunnel ends at a door the height of a cathedral. Five niches are cut into it, each the shape of a playing card. Georgiana has heard of this door. No thief alive has ever claimed to open it. Yet her fingers seem to know where the edges are.|Five stone faces open their eyes and speak in turn. Then, together: "Four of us are honest. One of us lies."`,
+hand:`<h3>Place the 10, Jack, Queen, King and Ace from left to right</h3><ol><li>The Ace stands immediately to the left of the Queen.</li><li>Exactly one card stands between the Ace and the Ten.</li><li>Exactly one card stands between the Jack and the Ten.</li><li>The Queen stands at one of the ends.</li><li>The Queen stands somewhere to the left of the King.</li></ol><p><b>Exactly one statement is false.</b></p>`,
+puz:1,hints:['Suppose each statement in turn is the liar, and look for a contradiction in the other four.','If the Ace is immediately left of the Queen, the Queen can only be at the right-hand end. Can she then be left of the King?','The fourth face is the liar. The Queen is not at an end.']},
+{n:'The iron sentinel',m:25,hp:8,foe:'Iron Sentinel',read:`A hall of pillars, open to the dark. At its centre kneels a giant in black iron, wearing a crest Navarion has carried all his life. As you step in, a pebble skitters across the floor. The helm snaps towards the sound.|It rises, and it speaks to Navarion alone. "KNIGHT OF THE ORDER. YOU SWORE YOU WOULD NOT RETURN."`},
+{n:'The breath bridge',m:25,time:10,read:`The floor ends. Far below runs a river of fire. The bridge across it has been broken, and recently. The cuts are clean. Somebody did this from the far side, to stop anyone following.|On the ledge lies a builder's tablet: "Strength is not in the matter, but in the form." Beneath it, scratched in haste: "Turn back. Please."`,
+hand:`<h3>Build the bridge</h3><ul><li>Use <b>one sheet</b> of A4 paper and scissors. Nothing else: no tape, no glue.</li><li>Span a <b>25 cm gap</b> between two stacks of books.</li><li>It must hold the <b>tennis ball and the rest of the card deck</b> for 10 seconds.</li><li>You have <b>10 minutes</b>. You may not hold or weigh down the paper.</li></ul>`,
+puz:1,hints:['A flat sheet bends because it has no depth. How can you give it some?','Fold the whole sheet into narrow pleats, like a fan, running the long way across the gap.','Pleat it finely, lay the deck across the ridges, then rest the ball in a groove or against the deck.']},
+{n:'The sleeping camp',m:35,time:8,read:`A sealed stone chamber, blessedly warm. A tent. A charcoal brazier, still smouldering. Five bedrolls. Four are empty. In the fifth lies a man, barely breathing. Hollis knows his face: Corin Vale, the mentor who vanished a year ago.|A small caged bird lies dead beside the brazier. Your own head has begun to ache. And there, by the four empty bedrolls, are four packs. One of them has your name on it.`,
+hand:`<h3>A journal, one year old</h3><p>"Sealed the door against the cold. All five of us have headaches. Sickness by supper. Two went out to the tunnel and felt better, then came back in and worsened. Another is confused and cannot stand. No fever in anyone. Corin blames the dragon. The brazier is our only comfort."</p><p>On the last page:</p><p class="code"><span class="w"><i>X</i><i>G</i></span> <span class="w"><i>K</i><i>E</i><i>A</i><i>K</i></span> <span class="w"><i>I</i><i>M</i><i>N</i><i>X</i></span> <span class="w"><i>S</i><i>Q</i><i>E</i><i>S</i></span> <span class="w"><i>Q</i><i>U</i><i>W</i><i>G</i><i>K</i><i>Y</i></span></p><p>"One step for the first. Two for the second. So it descends."</p><p class="abc">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>`,
+puz:1,hints:['The illness: everyone fell ill together, with no fever, and fresh air helped. What do they share? The cipher: each letter has moved along the alphabet.','The illness: look at the brazier and the sealed door. The cipher: the first letter moved 1 place, the second 2, the third 3.','The illness is carbon monoxide poisoning. The cipher: count back 1, 2, 3 and so on, ignoring spaces. The first word is WE.']},
+{n:'Veyra',m:45,hp:16,foe:'Veyra',read:`The last chamber has no walls you can see. What you took for a hill opens one eye.|Veyra is older than kingdoms. There is a wound in her chest, and voices are leaking out of it like smoke. She looks at the four of you and does not seem surprised. "A year to the night," she says. "You kept your word. You always do. Have you come to finish it, this time?"`},
+{n:'Dawn',m:10,read:`You climb out of the mountain as the sky begins to pale. Light is burning at the peak. Below you, Harrowmere is waiting, and every window has a face in it.|This time, you will remember what you did.`}];
+let D=[
+[['They ask Osric an ordinary question','n','Answer from “Talks freely” in the notes.'],
+ ['They press him, accuse him or try to charm him','d','Heart against 6. A total of 6 or 7 earns the first secret, and 8 or more earns the second as well. Below 6, he changes the subject.',6,[3,1]],
+ ['They search the room or his papers','d','Cunning against 6. Success: his diary, with last year’s pages torn out. Failure: he sees them looking.',6,[1]],
+ ['They failed and want to push','t','Take: he lets it slip. Boom: he goes cold, and they lose a chip.']],
+[['They discuss the clues or move cards about','n','Let them think. Moving cards costs nothing.'],
+ ['They say “This is our final answer”','n','A, Q, 10, K, J: the gate opens. Anything else: the group loses 1 chip.'],
+ ['They study the stone faces for a sign','d','Magic against 6. Success: give Hint 1 free. Failure: the faces only stare.',6,[2]],
+ ['They try to pick or force the gate','d','Might or Cunning against 7. Success: it groans, and you give Hint 2 free. It never opens by force.',7,[0,1]],
+ ['They failed and want to push','t','Take: they get the hint. Boom: no hint, and they lose a chip.']],
+[['They try to talk before fighting','d','Heart against 7. Success: it hesitates. Start the fight, then tap −1 twice so it begins on 6 health. Failure: it attacks.',7,[3]],
+ ['They attack it from the front','d','Use the Fight step. Any attribute that suits the attack, against 7. Success: it loses 1 health, or 2 if they used its opening.'],
+ ['They make noise or play the guitar','n','It always works. The next attack is against 6, not 7, and removes 1 extra health.'],
+ ['Navi invokes his old oath','d','Use the Fight step. Heart against 7. Success: it loses 4 health. He can try once.'],
+ ['They failed and want to push','t','Take: the attack lands. Boom: it misses, and they lose a chip.'],
+ ['Any hero’s turn has just ended','c','Red: that hero loses a chip. White: nothing. Yellow: the next hero adds 1.'],
+ ['They drain the Horn of Oaths','n','Each hero who does gains 1 chip.']],
+[['They build or test the bridge','n','Real hands, real paper. The bridge holds or it doesn’t.'],
+ ['They inspect the broken stonework','d','Cunning against 6. Success: it was cut on purpose, from the far side. Failure: just old stone.',6,[1]],
+ ['They want another sheet of paper','n','It costs 1 chip.'],
+ ['They failed the inspection and want to push','t','Take: they spot the cuts. Boom: a stone falls, and they lose a chip.'],
+ ['The timer runs out','n','They scramble across. Every hero loses 1 chip, but nobody drops below 1.']],
+[['They look at the brazier, bird, door or Corin','n','Describe it plainly. Everything they need is in plain sight.'],
+ ['They search the four packs','d','Cunning against 6. Success: each pack holds something in its owner’s own handwriting. Failure: old rope and stale bread.',6,[1]],
+ ['They carry Corin out','d','Might against 6. Success: he is out at once. Failure: he is too heavy. Someone else may try.',6,[0]],
+ ['They failed and want to push','t','Take: it works. Boom: it fails, and they lose a chip.'],
+ ['They work on the illness or the code','n','Pure thinking. Hints cost 1 chip.'],
+ ['The timer runs out','n','Each hero loses 1 chip. Start it again.']],
+[['They attack her','d','Use the Fight step. Any attribute that suits the attack, against 6. Success: she loses 1 health, or 2 if they used her opening.'],
+ ['They throw the darts','n','Three darts, once per fight. Each one in the scoring area removes 2 health.'],
+ ['They try to calm her','d','Use the Fight step. Heart against 6. Two different heroes must succeed. Then bargaining becomes possible.'],
+ ['They climb to the wound','d','Use the Fight step. Might or Cunning against 7. Two different heroes must succeed.'],
+ ['They draw out the memory','d','Use the Fight step. Magic against 7. Two different heroes must succeed. Then she is healed.'],
+ ['They failed and want to push','t','Take: it works. Boom: it fails, and they lose a chip.'],
+ ['Any hero’s turn has just ended','c','Red: that hero loses a chip. White: nothing. Yellow: the next hero adds 1.'],
+ ['She breathes fire','n','Ten bounces each with the racket. Anyone who drops the ball loses 1 chip.'],
+ ['They offer her a bargain','n','After Calm only. Talk it out, and make the price hurt.']],
+[['They talk, confess, forgive or decide','n','The dice are done. Let them finish the story.'],
+ ['Someone tries one last risky thing','d','Any attribute, against 6. Use it only if the whole table wants to know what happens.',6,[0,1,2,3]]]];
+const TAG={n:['no','No roll'],d:['','1–6 die'],t:['tb','Take/Boom'],c:['co','Colour die']};
+const tag=x=>`<span class="die ${TAG[x][0]}">${TAG[x][1]}</span>`;
+let E=[
+{l:[['You','“Osric says a dragon is eating their memories. He looks at you a moment too long. What do you ask him?”'],['Navi','“Who built this vault?”'],['You',tag('n')+' “Your own order did, long ago.”'],['Holly','“He’s hiding something. I press him.”'],['You',tag('d')+' “That’s Heart. You need 6.” She rolls a 3 and adds 1. “He looks away. Do you push your luck?”'],['Holly','“Yes.” '+tag('t')+' It lands on Take.'],['You','“He sighs. ‘Corin did not go alone. Four went with him.’ He won’t say who.”'],['Georgie','“Fine. We go.” Everyone takes a sip to the names we still know.']],
+ b:'They hear both secrets and find the book, so they set off suspicious and one relic richer.',w:'Osric tells them nothing and a Boom costs a chip. The story still works, because later clues repeat the hint.',p:'The book relic, and the first doubt about Osric.'},
+{l:[['You','“Four are honest. One lies.” You press Choose a leader, and it picks Georgie.'],['Georgie','“I’m calling in Holly.” Georgie goes from 5 chips to 4.'],['Holly','“Ace, Queen, King, Ten, Jack. Final answer.”'],['You',tag('n')+' “The gate disagrees.” The group chooses Navi to pay, so he drops from 5 to 4.'],['Navi','“I’ll force it!”'],['You',tag('d')+' “Might. You need 7.” He rolls a 4 and adds 3. “It groans but holds. You do learn this.” You read Hint 2.'],['Georgie','“The Queen can’t be at an end, so the fourth face lies! Ace, Queen, Ten, King, Jack.”'],['You','“The doors grind open. Inside is a thief’s mark. Georgiana, it’s yours.”']],
+ b:'Solved by logic alone, with no chips lost.',w:'Three or four wrong answers and some hints cost about five chips between them. Give the last hint free and move on.',p:'The fork relic, and Georgie’s first strange clue.'},
+{l:[['You','“Navarion, what do you do?”'],['Navi','“I swing at it!”'],['You',tag('d')+' “From the front its number is 7.” He rolls a 4 and adds 3 for Might. It hits: 8 health becomes 7. '+tag('c')+' White. It misses him.'],['Georgie','“It follows sound. I play the guitar!”'],['You',tag('n')+' “The helm turns to you. Its back is open.” '+tag('c')+' Red. Georgie loses a chip.'],['Holly','“I blast it from behind.” '+tag('d')+' Its number is now 6. She rolls a 2, adds 3 for Magic, and just misses.'],['Holly','“I push.” '+tag('t')+' Take! It hits for 2: 7 becomes 5.'],['You',tag('c')+' Yellow. “It staggers. Jamison adds 1.” Then your own turn comes, and the round goes on until it falls.'],['You','“It says: ‘Last time, you wept when you passed me.’ The way out is barred. Read the Horn of Oaths.”']],
+ b:'They spot the sound trick early and win in about two rounds.',w:'They keep attacking from the front. Describe the helm turning towards the last person who spoke.',p:'The leaf relic, Navarion’s crest, and a chip for draining the horn.'},
+{l:[['You','“The bridge was cut, and recently. You have one sheet of paper and 10 minutes.” You start the timer.'],['Holly','“Who cut it?”'],['You',tag('d')+' “Cunning. You need 6.” She rolls a 5 and adds 2. “Someone on the far side, to stop anyone following.”'],['Navi','He lays the sheet flat, and the ball falls straight through. '+tag('n')+' Testing is free.'],['Georgie','“We need a hint.” She pays 1 chip.'],['You','“How could you give a flat sheet some depth?”'],['Holly','“Pleats!” They fold it, and it holds for 10 seconds.'],['You','“You cross. An axe lies on the far side. The initials on it are Jamison’s. I honestly don’t remember it.”']],
+ b:'They think of folding straight away and cross in five minutes.',w:'Time runs out. Everyone loses a chip but still gets across.',p:'The salt relic, and the moment they start to suspect Jamison.'},
+{l:[['You','“Your headache is getting worse.” You start the timer and say nothing else.'],['Georgie','“I check the pack with my name on it.”'],['You',tag('d')+' “Cunning. You need 6.” She rolls a 3 and adds 3. “Inside is a list, in your own handwriting. The last line says: trust the healer.”'],['Navi','“Headaches, no fever, better outside, a dead bird. It’s the charcoal! Everyone out!”'],['You',tag('n')+' “Who carries Corin?” '+tag('d')+' Navi rolls a 4 and adds 3 for Might. You all really walk out.'],['Holly','She works on the code. “We… have… been… here… before.”'],['You','You wait five seconds. “Hollis, it is your handwriting.”'],['You','Corin wakes and tells them everything. Everyone goes back to 5 chips.']],
+ b:'They name the gas within minutes, then crack the code in the fresh air.',w:'The timer runs out once or twice and each hero loses a chip. After 25 minutes, let Corin read the code aloud.',p:'The mirror relic, full health, and the big reveal.'},
+{l:[['You','“A year to the night. Have you come to finish it, this time?” Navi attacks. '+tag('d')+' A 4 plus 3 for Might beats her 6: 16 becomes 15. '+tag('c')+' Red. Navi drops to 4 chips.'],['Georgie','“Darts!” Two land, so 15 becomes 11. '+tag('c')+' White.'],['Holly','“Stop. We remember. We’re sorry.” '+tag('d')+' Heart, against 6. She rolls a 5 and adds 1. Veyra is listening: healing 1 of 6. '+tag('c')+' White.'],['Jamie','He plays the guitar, softly. '+tag('d')+' A 3, plus 3 for Heart. Healing 2 of 6. She is calm. '+tag('c')+' White.'],['You','“Then the pain takes her, and she breathes in.” Everyone goes to the garden with the racket. Navi drops the ball and falls to 3 chips.'],['Navi','“I climb.” '+tag('d')+' Might, against 7. A 4 plus 3. Healing 3 of 6. '+tag('c')+' Yellow, so the next hero adds 1.'],['Georgie','“I follow him up.” '+tag('d')+' A 3, plus 3 for Cunning, plus 1 for the stumble. Healing 4 of 6. '+tag('c')+' Red. She loses a chip.'],['Holly','“I draw it out.” '+tag('d')+' Magic, against 7. She rolls a 3, adds 3, and pushes. '+tag('t')+' Take! Healing 5 of 6. '+tag('c')+' White.'],['Jamie','“One of you must finish it,” says Jamison, and lets the turn pass to Navi. '+tag('d')+' Navi has no Magic, but rolls a 6, and a 6 always works.'],['You','“For a moment you hear thirty-one voices. Then the wound closes.”']],
+ b:'They choose together, and the last roll decides it.',w:'Everyone is knocked out. They wake with 3 chips each, and she regains 3 health. Nobody dies.',p:'The tongs relic, and the ending they choose: slay, heal or bargain.'},
+{l:[['You','“Light burns at the peak. Osric stands alone in the square. What do you do?”'],['Holly','“I tell him we remember.”'],['You',tag('n')+' “He nods. ‘Then I will tell them about Low Harrow myself.’”'],['Navi','“I’ll stay and help them build a memorial. That’s my new oath.”'],['Georgie','“I go back and carve a second mark on the gate, with the date.”'],['You','“Did anyone keep the oath they swore in the Starless Court?”'],['You','“And that is the tale of the Forgotten Oath.” Everyone raises a glass.']],
+ b:'Each hero gets one clear last image, and somebody goes quiet for a moment.',w:'People are tired. Ask only “What do you do about Osric?” and finish there.',p:'A stone to keep, and a story they’ll retell.'}];
+let HORN=`<h3>The Horn of Oaths</h3><p>The guardian has fallen, but the way out is still barred. Words are cut into the stone:</p><p><b>"None leave this court with a dry throat. Drain the horn in one breath, and swear a new oath."</b></p><ul><li>One champion shotguns a beer. Anyone else may join in.</li><li>Not drinking? Down a soft drink or water instead. It counts just the same.</li><li>Then finish this sentence aloud: "I swear that tonight I will..."</li></ul><p>Each hero who drains a horn gains 1 chip, once.</p>`;
+let G=['Hear the elder’s plea, and ask what he isn’t saying','Open the gate. One of the five faces is lying','Get past the guardian','Cross the chasm with a single sheet of paper','Find out what happened here','Face the dragon','Go home, and decide what they should know'];
+let R=[
+{r:'Hearth of Names',h:'lounge',set:'Sit everyone close together, with the guitar nearby. Put a book within reach.',q:'I have a spine but no bones. I hold a thousand voices and never make a sound.',a:'A book'},
+{r:'Hall of Five Faces',h:'dining room',set:'Clear the table and lay out the five cards. Leave the cutlery where it can be found.',q:'I have teeth but never chew. I go to every feast and eat nothing.',a:'A fork'},
+{r:'The Starless Court',h:'garden',set:'Bring the guitar, a cold beer or soft drink for each person, something to pierce the cans, a torch, and a tray to roll dice on.',q:'I was green and I drank the sun. Now I lie among the grass, and any wind may have me.',a:'A fallen leaf'},
+{r:'The Severed Span',h:'kitchen',set:'Build across two stacks of books or tins on the counter.',q:'I was born in the sea and I vanish in your soup. Wounds hate me, and armies were once paid in me.',a:'Salt'},
+{r:'Hollow of Sleepers',h:'bathroom',set:'Leave the door open. The brazier is imaginary, so no real coals in here. Take the phone and paper for the code.',q:'I show you someone whose left hand is your right. Breathe on me and they disappear.',a:'A mirror, or anything that reflects'},
+{r:'Veyra’s Furnace',h:'braai room',set:'Light the braai: it is the dragon’s fire. Have the darts ready at the board, dim the lights and put the backdrop on the laptop.',q:'I have two arms and no body. I reach into the fire so that you never have to.',a:'Braai tongs, cold ones only'},
+{r:'Road of First Light',h:'street',set:'Walk out together and look back at the house. Take the phone and leave the laptop inside.',q:'I have slept underfoot for an age and outlasted every king. Pick me up and I will remember tonight.',a:'A small stone, to keep'}];
+let NM=['Book','Fork','Leaf','Salt','Mirror','Tongs'];
+const rid=k=>`<h3>The riddle</h3><p>${R[k].q}</p>`;
+const H=[['Navi','Navarion the Unbroken','Warrior','Can’t refuse a challenge'],['Georgie','Georgiana Quickhand','Rogue','Pockets things at the worst moment'],['Holly','Hollis Starweaver','Wizard','Must know how everything works'],['Jamie','Brother Jamison','Healer','Swears he’s retired']];
+const AT=['Might','Cunning','Magic','Heart'],AV=[[3,1,0,2],[1,3,2,0],[0,2,3,1],[2,0,1,3]];
+// A roll: i hero, a attribute, n number to beat, d die, y stumble bonus, x relics spent, k outcome
+/*SHOP*/
+let GEAR=[0,1,2,3].map(()=>({gold:0,items:{}})),buyer=3;
+const atr=(i,a)=>AV[i][a]+bonus(GEAR[i],a);
+const spendItem=(i,k)=>{GEAR[i].items[k]--;window.OATH.api('use',{i,item:k}).then(x=>{if(x.g)GEAR=x.g;draw()}).catch(()=>{})};
+const best=(i,al)=>al.reduce((p,q)=>atr(i,q)>atr(i,p)?q:p,al[0]);
+const tot=r=>r.d+(r.v??atr(r.i,r.a))+(r.y||0)+(r.x||0)+(r.z||0),hits=r=>r.d===6||tot(r)>=r.n;
+const sum=r=>`${H[r.i][0]}’s ${AT[r.a]}: ${r.d} + ${r.v??atr(r.i,r.a)}${r.y?' + 1 stumble':''}${r.x?` + ${r.x} relic`:''}${r.z?` + ${r.z} lucky coin`:''} = ${tot(r)} against ${r.n}.${r.d===6&&tot(r)<r.n?' A 6 always works.':''}`;
+const relic=()=>Object.keys(d.rel).find(i=>d.rel[i]===1);
+const faces=(a,v)=>`<div class="dice">${[1,2,3,4,5,6].map(n=>`<button data-a="${a}" data-v="${v}${n}" aria-label="Rolled ${n}">${n}</button>`).join('')}<button data-a="${a}" data-v="${v}R" class="go">Roll it here</button></div>`;
+const rolled=v=>v.at(-1)==='R'?1+Math.floor(Math.random()*6):+v.at(-1);
+const HP={1:{2:8,5:16},2:{2:10,5:18}};
+const fresh=(n=2)=>({camp:n,sv:{},s:0,roll:null,tab:'story',c:[5,5,5,5],hp:{...HP[n]},hint:{},lead:{},heal:{},f:{},rel:{},done:{},end:0,left:0,u:[]});
+let d=fresh();
+const save=()=>{try{localStorage.setItem('last-ember',JSON.stringify(d))}catch{}};
+const mark=()=>{const {u,...r}=d;d.u=[...u,JSON.stringify({c:r.c,hp:r.hp,hint:r.hint,lead:r.lead,heal:r.heal,f:r.f,rel:r.rel,roll:r.roll||null})].slice(-30)};
+const paras=t=>t.split('|').map(p=>`<p class="read">${p}</p>`).join('');
+const ask=(t,o)=>{$('dt').textContent=t;$('db').innerHTML='';for(const [l,f] of [...o,['Cancel',()=>{}]]){const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('dlg').close();f()};$('db').append(b)}$('dlg').showModal()};
+const left=()=>d.end?Math.max(0,Math.ceil((d.end-Date.now())/1000)):d.left;
+const clock=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+// Fight guide: f = {t: hero index, p: phase, a: attempt, y: stumble bonus, n: noise made, st: heroes who healed the dragon, br: breath done, dt: darts used, m: message}
+const B=(l,v,go,off)=>`<button data-a="f" data-v="${v}" ${go?'class="go"':''} ${off?'disabled':''}>${l}</button>`;
+let STEP=[['Calm her',6,[3]],['Climb to the wound',7,[0,1]],['Draw out the memory',7,[2]]];
+// Openings: what the enemy is about to do, which attributes answer it, and why. f.w = which one, f.g = guard up, f.h = this hero was set up, f.hn = the next hero is
+let OPEN={2:[['It heaves both iron fists above its head. For a moment, its whole chest is unprotected.',[0,1],'Hit it hard, or slip in underneath.'],['Old runes flare along its arms. They are all that holds the iron together.',[1,2],'Break the spell, or pick the runes apart.'],['It stops. The helm tilts, as if it had heard a voice it used to know.',[2,3],'Speak to it, or reach its memory.'],['It plants its feet and leans in, daring somebody to stand their ground.',[0,3],'Meet it with strength, or with courage.']],
+5:[['She rears up. Under her raised wing, the scales are thin.',[0,1],'Strike hard, or dart in under the wing.'],['Smoke pours from the wound, and there are faces in it. They are calling out names.',[2,3],'Answer the voices, or turn the smoke.'],['Her tail sweeps the pillars, and the roof begins to come down around her.',[1,2],'Use the falling stone, or bend its path.'],['She lowers her great head until one eye is level with yours, and waits to see if you will run.',[0,3],'Hold your ground, by strength or by heart.']],
+calm:[['She holds still for you, but pain runs through her and her claws tear at the floor.',[0,3],'Brace against her, or soothe her.'],['Hot light leaks from the wound, and the stones around it begin to move.',[1,2],'Dodge between them, or hold them still.']]};
+const opens=f=>d.s===5&&f.st.length>1?OPEN.calm:OPEN[d.s],opening=f=>f.w==null?null:opens(f)[f.w%opens(f).length];
+const nextOpen=f=>{const n=opens(f).length;f.w=f.w==null?Math.floor(Math.random()*n):(f.w%n+1+Math.floor(Math.random()*(n-1)))%n};
+const fits=(f,a)=>!!opening(f)?.[1].includes(a),dmg=(f,a)=>Math.min(3,1+(f.n?1:0)+(fits(f,a)?1:0)+(f.h?1:0)+(f.tw?1:0));
+let LINES={red:['The blow lands hard and drives you to your knees.','You see it coming, but not in time.','Stone splinters. So, very nearly, do you.'],white:['It strikes only stone. Dust rains from the roof.','You feel the wind of it pass your face.','You throw yourself aside just in time.'],yellow:['It overreaches and staggers. There is an opening.','It falters, and for a moment it is unguarded.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const did=f=>f.st.slice((f.st.length>>1)*2).includes(f.t);
+const need=f=>f.a==='virus'?6:f.a==='step'?STEP[f.st.length>>1][1]:f.a==='oath'?7:d.s===2&&!f.n?7:6;
+const allow=f=>f.a==='virus'?[2]:f.a==='step'?STEP[f.st.length>>1][2]:f.a==='oath'?[3]:[0,1,2,3];
+const fight=()=>{const k=d.s,f=d.f[k],drg=k===5;
+ if(!f)return `<h3>Fight guide</h3><p>Press this when the first blow is struck. It walks you through every turn.</p>${B('Start the fight','start',1)}`;
+ const w=H[f.t],nm=w[0],m=f.m?`<p class="say">${f.m}</p>`:'',un=d.u.length?`<button data-a="undo">Undo</button>`:'';
+ let h='';
+ if(f.p==='end')h=`<h3>The fight is over</h3>${m}<div class="row">${B('Fight again','again')}${un}</div>`;
+ else if(f.p==='breath')h=`<h3>${TX.brT}</h3>${m}<p>${TX.brP}</p><div class="row">${H.map((q,i)=>B(q[0]+(f.burn.includes(i)?': '+TX.burn:''),'burn'+i,0,f.burn.includes(i)||!d.c[i])).join('')}${B('Everyone has tried','cool',1)}${un}</div>`;
+ else if(f.p==='act'){h=`<h3>${nm}'s turn</h3>${m}${opening(f)?`<p><b>Read the warning:</b></p>${say(`<p>${opening(f)[0]}</p>`)}<p><b>Opening: ${opening(f)[1].map(a=>AT[a]).join(' or ')}.</b> ${opening(f)[2]}</p>`:''}${f.h?`<p><b>${nm} has been set up:</b> add 1, and a hit removes 1 extra health.</p>`:''}<p class="need">Ask: "${w[1].split(' ')[f.t===3?1:0]}, do you strike, guard, or set up a friend? How?"</p><div class="row">${B('Strike','attack',1)}${B('Guard','guard',1,f.g)}${B('Set up a friend','setup',1)}</div><p style="margin-top:12px">Or something special:</p><div class="row">`;
+  if(!drg)h+=B(TX.noise,'noise',0,f.n)+(f.t===0?B(TX.oath,'oath',0,f.oath):'');
+  else h+=B(STEP[f.st.length>>1][0],'step',1,did(f))+B('Throw the darts','darts',0,f.dt)+(f.st.length>1?B(TX.bar,'bargain'):'');
+  if(d.camp===2)h+=f.t===1?B('Twin daggers','twin',0,f.twu):f.t===2?B('Virus spell','virus',0,f.viu):'';
+  h+=H.map((q,i)=>d.c[i]||i===f.t?'':B('Revive '+q[0],'rev'+i)).join('')+(f.t===3?H.slice(0,3).map((q,i)=>d.c[i]&&d.c[i]<5?B('Heal '+q[0],'heal'+i,0,d.heal[k]):'').join(''):'')+B('Do something else','other')+un+'</div>';
+  if(drg&&did(f))h+=`<p style="margin-top:10px">${nm} has already helped with this stage. A different hero must finish it, so ${nm} can guard or set up a friend.</p>`}
+ else if(f.p==='roll'){const al=allow(f),v=atr(f.t,f.at),nd=need(f);h=`<h3>${nm} rolls against ${nd}</h3>${al.length>1?'<p>Which attribute fits what they described?</p>':''}<div class="row">${al.map(a=>`<button data-a="f" data-v="at${a}" ${a===f.at?'class="go" aria-pressed="true"':''}>${AT[a]} +${atr(f.t,a)}${f.a==='attack'&&fits(f,a)?' (opening)':''}</button>`).join('')}</div><p class="need" style="margin-top:12px">Die + ${v} ${AT[f.at]}${f.y?f.h?' + 1 set up':' + 1 stumble':''}, against ${nd}</p><p>They need ${Math.max(1,Math.min(6,nd-v-(f.y?1:0)))} or more on the die.${f.a==='attack'?` <b>A hit removes ${dmg(f,f.at)} health.</b>`:''} Tap what they rolled:</p>${faces('f','die')}${un?`<div class="row" style="margin-top:10px">${un}</div>`:''}`}
+ else if(f.p==='push')h=`<h3>${nm} falls short</h3>${f.r?`<p class="need">${sum(f.r)}</p>`:''}<p>Ask: "Do you push your luck?" If yes, roll the <b>Take/Boom</b> die.</p><div class="row">${B('Take','ok',1)}${B('Boom','boom')}${B('Don’t risk it','mon')}${f.r&&relic()?B('Spend a relic: +1','relic'):''}${f.r&&own(GEAR[f.t],'coin')?B(`Spend ${nm}’s lucky coin: +1`,'coin'):''}${un}</div>`;
+ else if(f.p==='darts')h=`<h3>${nm} aims for the wound</h3><p>Three darts at the board. How many land in the scoring area?</p><div class="row">${[0,1,2,3].map(i=>B(i,'d'+i)).join('')}${un}</div>${f.st.length>>1===1&&!did(f)?`<p style="margin-top:10px">${TX.dc}</p>${B(TX.dcB,'dclimb')}`:''}`;
+ else if(f.p==='mon')h=`<h3>${TX.foe[+drg]} strikes at ${nm}</h3>${m}${f.g?'<p><b>Somebody is on guard.</b> The next Red is blocked.</p>':''}<p class="need">You roll the colour die.</p><div class="row">${B('Red','red',1)}${B('White','white')}${B('Yellow','yellow')}${un}</div>`;
+ return h+(f.p!=='end'?`<p style="margin:12px 0 0"><b>${S[k].foe}: ${d.hp[k]} of ${S[k].hp} health. Its number is ${k===2&&!f.n?7:6}.</b>${drg?` ${TX.heal}: ${f.st.length} of 6.`:''}${f.vi?` The virus is spreading: ${f.vi} more.`:''}</p>`:'')};
+const fa=v=>{const k=d.s,drg=k===5;let f=d.f[k];mark();
+ if(v==='start'||v==='again'){if(!d.hp[k]||v==='again')d.hp[k]=S[k].hp;f=d.f[k]={t:0,p:'act',a:'',y:0,n:0,st:[],br:0,dt:0,oath:0,burn:[],m:''};nextOpen(f);if(!d.c[0])turn(f);return draw()}
+ const hero=H[f.t][0],hurt=n=>{d.hp[k]=Math.max(0,d.hp[k]-n)},toMon=t=>{f.m=t;f.p='mon'};
+ const num=+v.at(-1);
+ let sm='';
+ if(v.startsWith('die')){f.r={v:atr(f.t,f.at),i:f.t,a:f.at,n:need(f),d:rolled(v),y:f.y?1:0,x:0};v=hits(f.r)?'ok':'no';if(v==='ok')sm=sum(f.r)}
+ else if(v==='relic'||v==='coin'){if(v==='coin'){spendItem(f.t,'coin');f.r.z=(f.r.z||0)+1}else{d.rel[relic()]=2;f.r.x++}if(!hits(f.r))return draw();v='ok';sm=sum(f.r)}
+ else if(v==='ok'&&f.r)f.r.k='Take';else if(v==='boom'&&f.r)f.r.k='Boom';
+ if(/^at\d$/.test(v)){f.at=num;return draw()}
+ if(v==='twin'){f.twu=1;f.tw=1;v='attack'}else if(v==='attack')f.tw=0;
+ if(v==='attack'||v==='step'||v==='oath'||v==='virus'){f.a=v;if(v==='virus')f.viu=1;f.r=null;f.at=best(f.t,allow(f));if(v==='oath')f.oath=1;f.p='roll'}
+ else if(v==='noise'){f.n=1;f.y=0;toMon(TX.noiseM)}
+ else if(v==='guard'){f.g=1;f.gb=f.t;f.y=0;toMon(`${hero} takes guard. The next Red is blocked, whoever it is aimed at.`)}
+ else if(v==='setup'){f.y=1;f.hn=1;toMon(`${hero} makes a chance for the next hero, who adds 1. If they strike and hit, it removes 1 extra health.`)}
+ else if(v==='other'){f.y=0;toMon('Decide what happens. If it was risky, roll as usual first. Then the enemy answers.')}
+ else if(v==='bargain'){f.p='end';f.m=TX.barM}
+ else if(v.startsWith('rev')){d.c[num]=2;f.y=0;toMon(`${H[num][0]} gasps and is back in the fight with 2 chips.`)}
+ else if(v.startsWith('heal')){d.c[num]=Math.min(5,d.c[num]+2);d.heal[k]=1;f.y=0;toMon(`Jamison's hands are steady. ${H[num][0]} gains 2 chips.`)}
+ else if(v==='darts'){f.dt=1;f.p='darts'}
+ else if(v==='dclimb'){f.st.push(f.t);f.y=0;toMon(TX.dcM)}
+ else if(/^d\d$/.test(v)){hurt(num*2);f.y=0;toMon(num?`${num*2} ${TX.d1}`:TX.d0)}
+ else if(v==='ok'){f.y=0;
+  if(f.a==='attack'){const n=dmg(f,f.r?.a??f.at);hurt(n);f.n=0;toMon(`${n>2?'A mighty blow!':n>1?'A telling hit!':'A true hit.'} ${n} health gone. Ask ${hero} to describe it.`)}
+  else if(f.a==='virus'){f.vi=3;toMon('The virus takes hold. It will remove 1 health after each of the next 3 turns.')}
+  else if(f.a==='oath'){hurt(4);toMon(TX.oathM)}
+  else{f.st.push(f.t);toMon(['She turns her head a little. She is listening.','She lowers her head to the stone. She is calm. She could be bargained with now.','A foothold, then another. The heat is terrible.','The wound is within reach.','The memory shifts. It is as heavy as a village.','It comes out like a splinter of light, and for a moment you hear thirty-one voices.'][f.st.length-1])}}
+ else if(v==='no'){f.p='push'}
+ else if(v==='boom'){d.c[f.t]=Math.max(0,d.c[f.t]-1);f.y=0;if(f.a==='attack')f.n=0;toMon(`It goes badly wrong. ${hero} loses a chip.`)}
+ else if(v==='mon'){f.y=0;if(f.a==='attack')f.n=0;toMon('The chance slips away.')}
+ else if(v.startsWith('burn')){f.burn.push(num);d.c[num]=Math.max(0,d.c[num]-1)}
+ else if(v==='cool'){turn(f);f.m=TX.brX}
+ else{const down=d.c[f.t],held=v==='red'&&f.g;if(held)f.g=0;else if(v==='red')d.c[f.t]=Math.max(0,down-1);if(v==='yellow')f.y=1;
+  f.m=held?'The blow comes down, and the guard holds. Nobody is hurt. The guard is used up.'+(d.camp===2&&f.gb===0&&d.c[0]&&d.c[0]<5?(d.c[0]++,' Navi stood for somebody else, and gains 1 chip.'):''):pick(LINES[v])+(v==='red'?(d.c[f.t]?` ${hero} loses a chip.`:` ${hero} is down.`):v==='yellow'?' The next hero adds 1.':'');
+  if(f.vi){f.vi--;hurt(1);f.m+=' The virus spreads: 1 health gone.'}
+  if(drg&&!f.br&&(d.hp[k]<=8||f.st.length>1)){f.br=1;f.p='breath';f.m+=TX.brM}else turn(f)}
+ if(sm)f.m=sm+' '+f.m;
+ if(d.hp[k]===0){f.p='end';f.m=TX.end[+drg]}
+ else if(f.st.length===6){f.p='end';f.m=TX.end[2]}
+ draw()};
+const turn=f=>{if(d.c.every(c=>!c)){d.c=[3,3,3,3];d.hp[d.s]=Math.min(S[d.s].hp,d.hp[d.s]+3);f.m+=' Everyone falls. You wake with 3 chips each, and the enemy has regained 3 health.'}do f.t=(f.t+1)%4;while(!d.c[f.t]);f.h=f.hn||0;f.hn=0;nextOpen(f);f.p='act'};
+
+const GL=['M50 22q18 20 6 34 10-2 11-10 8 24-17 30-25-6-17-30 1 10 9 8-6-16 8-32z','M50 24 74 42 65 71H35L26 42zM50 24v0M50 36a12 12 0 1 0 .1 0z','M50 22 72 32v20q0 18-22 27-22-9-22-27V32zM50 32v34M40 44h20','M22 60q12-30 24-30M78 60Q66 30 54 30M46 24l-4 12M54 24l4 12M22 66h56','M26 50q24 22 48 0M32 58l-4 7M44 63l-2 8M56 63l2 8M68 58l4 7M56 30a10 10 0 1 0 6 14 8 8 0 0 1-6-14','M22 50q28-30 56 0-28 30-56 0zM50 34q9 16 0 32-9-16 0-32z','M30 60a20 20 0 0 1 40 0zM50 30v-8M32 38l-6-6M68 38l6-6M22 60h56M30 68h40'];
+const sig=i=>`<svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="38"/>${Array.from({length:24},(_,j)=>`<path transform="rotate(${j*15} 50 50)" d="${['M50 4v7','M48 5l4 6','M48 10l2-6 2 6','M47.5 7.5h5M50 4v7'][(j*5+i)%4]}"/>`).join('')}</g><path d="${GL[i]}"/></svg>`;
+const say=t=>`<div class="say2">${t}</div>`;
+const readIt=()=>say(S[d.s].read.split('|').map(p=>`<p>${p}</p>`).join(''));
+const arrive=()=>say(`<p>“You have reached ${/^(The|Veyra)/.test(R[d.s].r)?R[d.s].r.replace('The','the'):'the '+R[d.s].r}.”</p>`);
+let OATH=['Remember the names.','Keep a place for the stranger.','Grieve for what falls.','Do not fear the truth that stings.','Look at what you have done.','Reach into the fire for one another.','And carry it home.'];
+let FOUND=['The book falls open in your hands. Every page is blank except the first. There, in ink older than the village, is a single line:','You turn the fork to the torchlight. Somebody has scratched words along the handle, too small to notice unless you were looking:','You hold the leaf up to the light. Its veins are not veins. They are writing:','A little salt spills into your palm. The grains slide, and settle, and spell something:','You breathe on the glass. For a moment, before the mist fades, there are words:','The iron is cold, but letters glow along it, as if they had just left the forge:','You turn the stone over. The last line was under your feet all along:'];
+const found=k=>`<h3 style="margin-top:16px">Then read what they found</h3>${say(`<p>${FOUND[k]} <b>“${OATH[k]}”</b></p>`)}<p>${k?k<6?TX.f1:TX.f6:TX.f0}</p>${k===6?say(`<p>${OATH.join('<br>')}</p>`)+say(`<p>${TX.fin}</p>`):''}`;
+let LINK=[
+`${say('<p>“Osric unbars a small gate behind the last house. He will not step through it himself. ‘The knights set five judges in the mountain,’ he says, ‘to turn back anyone who came with a lie. The dragon lies beyond them. There is no other way.’</p><p>Behind you, somebody in the village calls out a name. Nobody answers to it. You light your torches, and you go down.”</p>')}<p><b>Why they go on:</b> the gate is the only road to Veyra.</p>`,
+`${say('<p>“The cards sink into the stone, and five faces close their eyes. The liar looks almost relieved. The doors grind open on a long stair, going down.</p><p>The dust here is as thick as snow, except for one narrow path along the middle. Somebody has walked this way before. You follow it, until you feel cold wind on your faces, and look up at a sky with no stars.”</p>')}<p><b>Why they go on:</b> they proved they can find a lie. Now they want to know who left that mark.</p>`,
+`${say('<p>“The horn is empty, your oaths are spoken, and the bars lift. As you pass the fallen guardian, you notice how it was kneeling: with its back to the dark below, facing the way you came in.</p><p>You had thought it was protecting the world from what is down there. Now you wonder if it was protecting what is down there from you.”</p>')}<p><b>Why they go on:</b> it said they had sworn not to return. Something below can tell them when.</p>`,
+`${say('<p>“You look at the axe. You look at Jamison. Nobody says anything. Whoever swung it stood exactly where you are standing now, and was trying to save someone.</p><p>In the ash beside it are footprints. Five people, walking side by side, away from the edge and into the dark. One pair is just your size.”</p>')}<p>Look at whoever has gone quietest as you say the last line. <b>Why they go on:</b> five people went ahead of them, and they need to know who.</p>`,
+`${say('<p>“So now you know. No monster came to feed on Harrowmere. The village begged a dragon to carry its shame, and she has been breaking under the weight ever since. A year ago, four people stood here and could not choose. Those four were you.</p><p>Corin lays his hand on the last door. ‘She will know you,’ he says. ‘She has never forgotten anything. That is what is killing her.’ On the other side, something breathes: slowly, and in pain.”</p>')}<p><b>Why they go on:</b> their borrowed year ends at dawn. This time they have to choose.</p>`,
+`<p>Read the one that matches their choice:</p><h3>They healed her</h3>${say('<p>“Veyra lifts her head, and for the first time in two years it does not hurt. ‘They will remember all of it,’ she says. ‘Go. They should not wake to it alone.’ She folds back one great wing, and there is a stair behind it.”</p>')}<h3>They killed her</h3>${say('<p>“The fire goes out. In the new dark, you hear thirty-one voices draw one breath, and stop. Where she lay, there is a stair. Nobody wants to be the first to climb it.”</p>')}<h3>They made the bargain</h3>${say('<p>“‘Then it is sworn,’ says Veyra. Something small and warm leaves each of you, like breath on a cold night. ‘You will keep it until you reach the gate.’ She folds back one great wing, and there is a stair behind it.”</p>')}<p><b>Why they go on:</b> dawn is coming, and Harrowmere has to be told, or not told.</p>`];
+const riddle=()=>{const k=d.s;return `<p>Read it once. They have one minute to find the object.</p>${say(`<p>${R[k].q}</p>`)}<p><b>Answer:</b> ${R[k].a}. Accept any clever alternative.</p>${k<6?`<button data-a="rel" data-v="${k}" ${d.rel[k]?'disabled':''}>${d.rel[k]?'Relic claimed':'They found it'}</button>`:''}${found(k)}`};
+const hand=()=>`<div class="hand">${S[d.s].hand}</div>`;
+const help=()=>{const k=d.s,x=S[k],h=d.hint[k]||0;return `<p>${d.lead[k]?`<b>${d.lead[k]}</b> leads. Calling in a friend costs them 1 chip.`:'Let fate choose who leads. The others stay quiet until they are called in.'}</p>${x.hints.slice(0,h).map((q,i)=>`<p><b>Hint ${i+1}:</b> ${q}</p>`).join('')}<div class="row"><button data-a="lead">${d.lead[k]?'Choose again':'Choose a leader'}</button><button data-a="call" ${d.lead[k]?'':'disabled'}>Call a friend</button><button data-a="hint" ${h>=x.hints.length?'disabled':''}>Buy a hint</button></div>`};
+const timer=()=>`<div class="row"><span class="big clk">${clock(left()||(d.end?0:S[d.s].time*60))}</span><button data-a="time">${d.end?'Pause':'Start the timer'}</button><button data-a="retime">Reset</button></div>`;
+const RB=(l,v,go,off)=>`<button data-a="rl" data-v="${v}" ${go?'class="go"':''} ${off?'disabled':''}>${l}</button>`;
+const panel=()=>{const r=d.roll;if(r.d){const ok=hits(r)||r.k==='Take';return `<div class="rollbox"><p class="need">${sum(r)}</p><p class="big">${r.k==='Take'?'Take! It works':ok?'Success':r.k==='Boom'?'Boom! It fails':'Not enough'}</p>${ok||r.k?(r.k==='Boom'?`<p>${H[r.i][0]} loses a chip.</p>`:''):'<p>Push your luck with Take/Boom, spend a relic, or let it fail.</p>'}<div class="row">${ok||r.k?'':RB('Take','take')+RB('Boom','boom')+(relic()?RB('Spend a relic: +1','relic'):'')+(own(GEAR[r.i],'coin')?RB(`Spend ${H[r.i][0]}’s lucky coin: +1`,'coin'):'')}${RB('Finish','close',1)}${RB('Undo','undo')}</div></div>`}
+ return `<div class="rollbox"><p>Who is trying it?</p><div class="row">${H.map((q,i)=>RB(q[0],'h'+i,i===r.i,!d.c[i])).join('')}</div>${r.i==null?'':`<p style="margin-top:12px">With which attribute?</p><div class="row">${r.al.map(a=>RB(`${AT[a]} +${atr(r.i,a)}`,'a'+a,a===r.a)).join('')}</div><p class="need" style="margin-top:12px">Die + ${atr(r.i,r.a)} ${AT[r.a]}, against ${r.n}</p><p>Tap what they rolled:</p>${faces('rl','die')}`}<div class="row" style="margin-top:10px">${RB('Cancel','close')}</div></div>`};
+const dice=()=>`<div class="dg">${D[d.s].map((q,j)=>`<div class="use"><b>${q[0]}</b><br>${tag(q[1])}<p>${q[2]}</p>${q[3]?(d.roll&&d.roll.q===j?panel():RB('Roll for this','o'+j)):''}</div>`).join('')}<div class="use"><b>They try something else risky</b><br>${tag('d')}<p>Pick the attribute that fits. Most things are 6, very hard things are 7.</p>${d.roll&&d.roll.q==='x'?panel():`<div class="row">${RB('Roll against 6','x6')}${RB('Roll against 7','x7')}</div>`}</div></div><button data-a="ex" style="margin-top:8px">See how it could play out</button>`;
+const foe=()=>{const k=d.s;return `${fight()}<p style="margin:14px 0 6px">Correct the health by hand:</p><div class="row"><button data-a="hit" data-v="1">−1</button><button data-a="hit" data-v="-1">+1</button></div>`};
+// Each step: [title, content, wide]
+let F=[
+()=>[
+['Prepare the room',`<p>${R[0].set}</p><p>Put 5 pink chips in front of each person.</p>`],
+['Welcome them',`${say('<p>“Find an object in this house that will be your hero tonight. You have two minutes.”</p>')}<p>Then the only rule they need:</p>${say('<p>“You tell me what you do. If it’s risky, you roll the die and add your attribute, to match or beat a number. Your chips are your life.”</p>')}`],
+['Read aloud',readIt()],
+['Meet the heroes',`${say('<p>“Tell us who you are, and why you would risk your life for this village.”</p>')}<p>Go round the table. Go last yourself, and keep it short.</p>`],
+['The riddle',riddle()],
+['If they do this, roll this',dice(),1],
+['Question Osric',`${say('<p>“Osric will answer your questions. What do you ask?”</p>')}<p>Allow about three questions.</p><ul><li><b>He says freely:</b> Navarion’s old order built the vault. Hollis’s mentor, Corin Vale, went down a year ago.</li><li><b>First secret (total of 6 or 7):</b> “Corin did not go alone. Four went with him.” He won’t say who.</li><li><b>Second secret (8 or more):</b> he calls one of them by a name they have not told him.</li></ul>`],
+['Drink and depart',`${say('<p>“Dawn is coming. Do you go?”</p>')}<p>When they agree, everyone raises a glass and takes a sip:</p>${say('<p>“To the names we still know.”</p>')}`]],
+()=>[
+['Prepare the room',`<p>${R[1].set}</p>`],
+['Arrive',`<p>Lead everyone to the <b>dining room</b>.</p>${arrive()}`],
+['The riddle',riddle()],
+['Read aloud',readIt()],
+['Show the puzzle',`${hand()}<p>Put it on the laptop: open the backdrop and press P.</p>`],
+['Choose who leads',`${help()}<p style="margin-top:10px">After about 15 minutes, give the next hint free.</p>`],
+['If they do this, roll this',dice(),1],
+['Judge their answer',`<p class="big">A, Q, 10, K, J</p><p>The fourth face is the liar.</p><ul><li><b>Right:</b> describe the doors grinding open.</li><li><b>Wrong:</b> say only “The gate disagrees.” The group loses 1 chip and chooses who pays. Never say which card is wrong.</li></ul><h3>Why it works</h3><p>The Ace sits just left of the Queen, so a Queen at an end must be at the far right. Then she can’t be left of the King. So that face lies, and the other four fix the order.</p>`],
+['Leave the first clue',`${say('<p>“Inside the door is a thief’s mark, the kind you leave on a lock you have beaten. Georgiana, it is yours.”</p>')}<p>She has no memory of carving it. Ask Georgie how that feels, then move on. Don’t explain.</p>`]],
+()=>[
+['Prepare the court',`<p>${R[2].set}</p>`],
+['Arrive',`<p>Lead everyone to the <b>garden</b>.</p>${arrive()}`],
+['The riddle',riddle()],
+['Read aloud',readIt()],
+['Give them one chance to talk',`${say('<p>“It has not attacked yet. What do you do?”</p>')}<p>When someone attacks, or talking stalls, go to the fight.</p>`],
+['What you know about it',`<ul><li><b>Strong in front:</b> its number is 7.</li><li><b>Blind:</b> it hunts by sound. After any noise, its number drops to 6 for the next attack, which removes 1 extra health.</li><li><b>Give the clue:</b> describe the helm turning towards whoever spoke last.</li><li><b>The oath:</b> Navarion can say what an oath is worth if you cannot remember swearing it.</li></ul>`],
+['If they do this, roll this',dice(),1],
+['Fight',foe(),1],
+['Its last words',`${say('<p>“Last time, you wept when you passed me.”</p>')}<p>Navarion may take its crest. There is a clean patch in the dust where one was taken before.</p>`],
+['The Horn of Oaths',`<div class="hand">${HORN}</div><p>Give the chips in the panel on the right, then take a 10-minute break.</p>`]],
+()=>[
+['Prepare the room',`<p>${R[3].set}</p><p>Set out one sheet of A4, scissors, the tennis ball and the rest of the card deck. Leave a 25 cm gap.</p>`],
+['Arrive',`<p>Lead everyone to the <b>kitchen</b>.</p>${arrive()}`],
+['The riddle',riddle()],
+['Read aloud',readIt()],
+['Show the challenge',hand()],
+['Choose who leads, then start',`${help()}<h3>Timer</h3>${timer()}<p style="margin-top:10px">Let them test as often as they like. Offer a hint at 5 minutes.</p>`],
+['If they do this, roll this',dice(),1],
+['Judge the bridge',`<ul><li><b>It holds for 10 seconds:</b> they cross.</li><li><b>Time runs out:</b> they scramble over as it collapses. Every hero loses 1 chip, but nobody drops below 1.</li></ul><h3>What works</h3><p>Narrow pleats running the long way across the gap. Other designs count too. If your books make it unfair, shorten the gap to 20 cm.</p>`],
+['Leave the clue',`${say('<p>“On the far side lies the axe that cut the bridge. The initials on the handle are Brother Jamison’s.”</p>')}<p>That’s you. If they ask, you truthfully don’t remember it.</p>`]],
+()=>[
+['Prepare the room',`<p>${R[4].set}</p>`],
+['Arrive',`<p>Lead everyone to the <b>bathroom</b>.</p>${arrive()}`],
+['The riddle',riddle()],
+['Read aloud, slowly',readIt()],
+['Start the danger',`<p>Start the timer and don’t explain it.</p>${timer()}${say('<p>“Your headache is getting worse. What do you examine?”</p>')}<p>If it runs out, each hero loses 1 chip, but nobody drops below 1. Then start it again.</p>`],
+['Give them the journal',`${hand()}<p>Let them write on paper. There are two problems here: the illness and the code.</p>`],
+['Choose who leads',help()],
+['If they do this, roll this',dice(),1],
+['Solve the illness',`<p class="big">Carbon monoxide</p><p>Charcoal burning in a sealed room. When they say “get everyone out”, <b>really walk out</b> into fresh air. Stop the timer. They can finish the code outside.</p>${say('<p>“The cold air hits you, and your heads begin to clear. It was never a dragon’s curse. It was the fire they lit to keep warm. And now that you can think again, those marks on the last page look like words.”</p>')}`],
+['Solve the code',`<p class="big">We have been here before</p><p>Each letter moved forward by its position: 1, 2, 3, up to 20. When someone reads it out, <b>say nothing for five seconds</b>. Then:</p>${say('<p>“Hollis, it is your handwriting.”</p>')}`],
+['Corin wakes',`${say('<p>“You came back. You told me you would, and that you would not know me.”</p>')}<p>He tells them all of it:</p><ul><li>Two winters ago, Osric opened the dam to save Harrowmere. It drowned Low Harrow, and 31 people died.</li><li>The village begged Veyra to take the memory. It was so heavy that it wounded her, and now other memories fall in after it.</li><li>A year ago, the four of them came to kill her. They learned the truth and could not choose. They gave up their own memories to buy one more year. It ends at dawn.</li></ul>`],
+['Rest and decide',`<p>Everyone goes back to 5 chips.</p><button data-a="rest">Restore everyone to 5</button>${say('<p>“Last time, you could not choose. What about now?”</p>')}<p>Ask each hero. Let Hollis say how she feels about a mentor who let her forget him.</p>`]],
+()=>[
+['Prepare the lair',`<p>${R[5].set}</p>`],
+['Arrive',`<p>Lead everyone to the <b>braai room</b>.</p>${arrive()}`],
+['The riddle',riddle()],
+['Read aloud',`${readIt()}<p>Pause after “opens one eye”.</p>`],
+['Lay out the choice',`<ul><li><b>Slay her:</b> 16 health to 0. The forgetting stops, but every memory she holds is lost for ever, theirs included.</li><li><b>Heal her:</b> calm her, climb to the wound, then draw out the memory. Each stage needs two different heroes. Harrowmere remembers everything, and must live with it.</li><li><b>Bargain:</b> once she is calm. The price is one treasured memory from each hero, told aloud, then gone. Seal it with a toast.</li></ul><p>They can change their minds at any time.</p>`],
+['What you know about her',`<ul><li><b>She is in pain.</b> That is why she attacks at once.</li><li><b>Fire:</b> it comes at 8 health, or once she is calm. The guide tells you when. Step out to the garden for ten bounces each.</li><li><b>Darts:</b> once in the fight, three throws at the wound.</li><li><b>Jamison:</b> the patient he could never save was Veyra. He may calm her. Let others draw out the memory.</li></ul>`],
+['If they do this, roll this',dice(),1],
+['Fight',foe(),1],
+['When it ends',`<p>Stay silent for a moment. Then ask:</p>${say('<p>“You chose. How does it feel?”</p>')}`]],
+()=>[
+['Prepare',`<p>${R[6].set}</p>`],
+['Arrive',`<p>Lead everyone out to the <b>street</b>.</p>${arrive()}`],
+['Read aloud',readIt()],
+['If they healed her',`<p>Every memory comes home at once. People weep and hold each other. Then they remember Low Harrow, and the village goes quiet. Osric stands alone in the square. The heroes remember last year, too.</p>`],
+['If they killed her',`<p>The forgetting stops. What was lost stays lost. Harrowmere is safe and content, and will never know why there is a lake where the next village was. Only the heroes know.</p>`],
+['If they bargained',`<p>Each hero says which memory they gave up, one last time. As they reach the gate, it goes. Harrowmere wakes, and Veyra carries the truth a while longer.</p>`],
+['Finish the story',`<p>Ask one each:</p><ul><li>All: what do you do about Osric?</li><li>All: did anyone keep the oath they swore in the Starless Court?</li><li>Navarion: what new oath do you swear, and will you write it down?</li><li>Georgiana: what do you carve on the gate this time?</li><li>Hollis: what do you say to Corin?</li><li>Jamison: are you still retired?</li></ul>`],
+['One last image',`<p>The dice are done. Each player describes one last picture of their hero.</p>`],
+['The last riddle',riddle()],
+['The end',`${say('<p>“And that is the tale of the Forgotten Oath.”</p>')}<p>Go back inside and raise a glass.</p>`]]];
+let KNOW=['<b>Only you know:</b> the four heroes have been here before, one year ago, and gave up their memories of it. Never say so. Drop one clue in each place and let them work it out.','<b>The point of this scene:</b> a pure logic puzzle, then the first strange clue. Georgiana has already beaten this gate.','<b>The point of this scene:</b> a fight won by listening, not by hitting. The guardian recognises Navarion.','<b>The point of this scene:</b> build something real together. Then they find out that Jamison cut the bridge.','<b>The point of this scene:</b> the big reveal. Four of these beds were theirs. Protect the silence when the code is solved.','<b>The point of this scene:</b> no answer is right. Every choice costs something, and this time they will remember it.','<b>The point of this scene:</b> let them finish their own story. You mostly ask questions and listen.'];
+let NEXT=[
+['A logic gate where one of five stone faces lies.','The answer is A, Q, 10, K, J. Read the “why” in that scene now.','“You walk for hours. The tunnel ends at a door that Georgiana’s hands seem to know.”'],
+['Your first fight. The app runs each turn, so just read what it says.','The guardian is blind. Playing the guitar turns its back to them.','“Beyond the gate, the air opens. You can hear something breathing iron.”'],
+['A real building challenge with one sheet of paper.','The answer is pleats. The clue is Jamison’s axe, so be ready to act puzzled.','“The way opens downward. The stones grow warm, and somewhere below there is fire.”'],
+['A medical mystery and a code, with a clock running.','Carbon monoxide first, then “We have been here before”. This is the twist of the whole night.','“Past the bridge is a sealed door, and a line of light beneath it.”'],
+['The finale. They can slay, heal or bargain.','Light the braai early, so it is glowing. The dartboard is the wound in her chest.','“There is one door left. It is hot to the touch.”'],
+['The ending. No dice, only questions.','Read the one ending that matches what they chose.','“You climb. Hour after hour, you climb. And then you smell snow.”']];
+let pan='';
+const back=()=>{const x=S[d.s],k=d.s;
+ if($('bart').dataset.k!=k){$('bart').innerHTML=A[k];$('bart').dataset.k=k;$('bsig').innerHTML=sig(k)}
+ $('bits').className=k>1&&k!==3?'hot':'';$('bname').textContent=x.n;$('bgoal').textContent=`${R[k].r}: ${G[k].toLowerCase()[0]+G[k].slice(1)}`;
+ if(pan==='hand'&&!x.hand&&k!==2)pan='';$('bpan').hidden=!pan;$('bpan').innerHTML=pan==='text'?paras(x.read):pan==='rid'?rid(k):pan?(k===2?HORN:x.hand):'';
+ const q=n=>document.querySelector(`[data-b=${n}]`);q('hand').hidden=!x.hand&&k!==2;q('hand').textContent=k===2?TX.horn:'Puzzle';q('time').hidden=!x.time;q('time').textContent=d.end?'Pause timer':'Start timer';q('prev').disabled=!k;q('next').disabled=k===6;
+ $('bclk').textContent=x.time&&(d.end||d.left)?clock(left()):''};
+const drop=on=>{$('drop').hidden=!on;if(on)wake();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(on!==(location.hash==='#backdrop'))location.hash=on?'backdrop':'story'};
+let idle;const wake=()=>{$('drop').classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!$('bbar').contains(document.activeElement)||!document.activeElement.matches(':focus-visible'))$('drop').classList.add('idle')},3000)};
+const bk={prev(){if(d.s)act.scene(d.s-1)},next(){if(d.s<6)act.scene(d.s+1)},text(){pan=pan==='text'?'':'text';back()},rid(){pan=pan==='rid'?'':'rid';back()},hand(){if(S[d.s].hand||d.s===2){pan=pan==='hand'?'':'hand';back()}},time(){if(S[d.s].time)act.time()},full(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})},exit(){pan='';drop(false);back()}};
+const mine=()=>{const g=GEAR[3],c=d.c[3],dots=[0,1,2,3,4].map(j=>`<i class="${j<c?'on':''}"></i>`).join(''),bag=SHOP.filter(z=>g.items[z[0]]>0),k=d.s;
+ $('meb').innerHTML=`<b>Jamison</b><span class="chips">${dots}</span><span>${g.gold} gold</span>`;$('meb').setAttribute('aria-label',`My hero, Jamison: ${c} of 5 chips, ${g.gold} gold`);
+ if(!$('me').open)return;
+ $('mei').innerHTML=`<div class="chips" aria-label="${c} of 5 chips">${dots}</div><div class="row"><button data-a="chip" data-i="3" data-v="-1" ${c?'':'disabled'}>Lose a chip</button><button data-a="chip" data-i="3" data-v="1" ${c>4?'disabled':''}>Gain a chip</button></div>
+ <div class="stats">${AT.map((a,j)=>`<span><b>${atr(3,j)}</b>${a}</span>`).join('')}</div>
+ <h3>Your power</h3><p>Heal a friend for 2 chips, once per scene.</p><button class="go" data-a="heal" ${d.heal[k]||!c?'disabled':''}>${d.heal[k]?'Healing used in this scene':c?'Heal a friend':'You are down, so you can’t heal'}</button>
+ <h3>Your bag: ${g.gold} gold</h3>${bag.length?`<ul>${bag.map(z=>`<li>${z[1]}${g.items[z[0]]>1?` × ${g.items[z[0]]}`:''}</li>`).join('')}</ul>`:'<p>Nothing yet.</p>'}<div class="row">${g.items.potion?`<button data-pot ${c>4?'disabled':''}>Drink a potion</button>`:''}<button data-shop>Shop for Jamison</button></div>
+ <h3>Who you are</h3>${TX.bio}
+ <details><summary>Secrets only you know</summary><ul>${TX.sec.map(q=>`<li>${q}</li>`).join('')}</ul></details>`};
+const figHome=$('fig').parentNode,figCtl=$('fig').nextElementSibling;
+$('meb').onclick=()=>{$('mef').append($('fig'),figCtl);$('me').showModal();draw();$('me').scrollTop=0};
+$('mex').onclick=()=>$('me').close();
+$('me').addEventListener('close',()=>{figHome.append($('fig'),figCtl);draw()});
+$('me').addEventListener('click',async e=>{if(e.target===$('me'))return $('me').close();const b=e.target.closest('button');if(!b||b.disabled)return;
+ if('shop' in b.dataset){buyer=3;d.tab='market';$('me').close();scrollTo(0,0)}
+ if('pot' in b.dataset){b.disabled=true;try{const x=await window.OATH.api('use',{i:3,item:'potion'});if(x.g)GEAR=x.g;if(!x.error&&x.c)d.c[3]=x.c[3]}catch{b.textContent='Can’t connect. Try again.';b.disabled=false;return}draw()}});
+const draw=()=>{if(campOn!==d.camp)useCamp(d.camp);
+ const x=S[d.s],k=d.s;
+ for(const t of ['story','party','games','market','examples','rules'])$(t).hidden=d.tab!==t;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===d.tab));
+ $('steps').innerHTML=S.map((q,i)=>`<button data-a="scene" data-v="${i}" aria-label="Scene ${i+1}: ${q.n}, ${R[i].r}" aria-current="${i===k}">${i+1}<small>${R[i].r}</small></button>`).join('');
+ if($('art').dataset.k!=k){$('art').innerHTML=A[k];$('art').dataset.k=k}
+ const done=d.done[k]||[],list=[...F[k](),...(k<6?[['Carry the story on',LINK[k],1]]:[])],cur=list.findIndex((_,i)=>!done.includes(i));
+ $('wm').innerHTML=sig(k);
+ $('head').innerHTML=`<div class="kick">${sig(k)}<div><p class="where" style="margin:0 0 4px">${TX.ch}: ${TX.title}</p><h1>${x.n}</h1><p><span class="where">${R[k].r}</span> (${R[k].h}), about ${x.m} minutes</p></div></div><div class="row"><button class="go" data-a="drop">Open backdrop</button><button data-a="show">Reading view</button></div>`;
+ $('scene').innerHTML=`<div class="know">${KNOW[k]}</div><div class="flow">${list.map((q,i)=>`<article id="st${i}" class="st${q[2]?' w':''}${done.includes(i)?' did':''}${i===cur?' now':''}"><header><span class="num">${i+1}</span><h2>${q[0]}</h2></header><div>${q[1]}</div><footer><button data-a="tick" data-v="${i}" ${i===cur?'class="go"':''}>${done.includes(i)?'Open again':'Done'}</button></footer></article>`).join('')}</div>
+ <aside class="side">${d.end?`<div class="box"><h3>Time left</h3><span class="big clk">${clock(left())}</span></div>`:''}<div class="box"><h3>Party</h3><div class="strip">${H.map((q,i)=>`<b>${q[0]}</b><b>${d.c[i]} / 5</b><button data-a="chip" data-i="${i}" data-v="-1" aria-label="${q[0]} loses a chip" ${d.c[i]?'':'disabled'}>−</button><button data-a="chip" data-i="${i}" data-v="1" aria-label="${q[0]} gains a chip" ${d.c[i]>4?'disabled':''}>+</button>`).join('')}</div><button data-a="undo" style="margin-top:12px" ${d.u.length?'':'disabled'}>Undo</button></div>
+ <div class="box"><h3>Relics</h3>${Object.keys(d.rel).length?`<p>Each adds 1 to any one 1–6 roll, once, even after seeing it. Tap to spend.</p><div class="row">${Object.keys(d.rel).map(i=>`<button data-a="spend" data-v="${i}" ${d.rel[i]===2?'disabled':''}>${NM[i]}${d.rel[i]===2?': spent':''}</button>`).join('')}</div>`:'<p style="margin:0">None yet. They win one by solving a riddle.</p>'}</div>
+ <div class="box"><h3>Dice at a glance</h3><p>${tag('d')}<br>Risky action. Add the attribute. Match or beat 6, or 7 if hard.</p><p>${tag('t')}<br>After a fail, if they choose.</p><p style="margin:0">${tag('c')}<br>Fights only, after each turn.</p></div></aside>
+ <section class="next">${k<6?`<h2>Coming next: ${R[k+1].r}</h2><div class="cols"><div><h3>Prepare</h3><p>The <b>${R[k+1].h}</b>. ${R[k+1].set}</p></div><div><h3>Understand</h3><p>${NEXT[k][0]}</p><p>${NEXT[k][1]}</p></div><div><h3>Say as you walk there</h3><p>${NEXT[k][2]}</p><p>First read <b>Carry the story on</b>, the last step above.</p><button data-a="scene" data-v="${k+1}" class="go">Go to ${R[k+1].r}</button></div></div>`:TX.end7}</section>`;
+ back();
+ $('tart').innerHTML=A[k];
+ $('ttext').innerHTML=`<h1>${x.n}</h1><p class="where">${R[k].r}</p>${paras(x.read)}<div class="hand">${rid(k)}</div>${x.hand?`<div class="hand">${x.hand}</div>`:''}`;
+ $('heroes').innerHTML=H.map((q,i)=>`<div class="hero"><h2>${q[1]}</h2><div>${q[0]}. ${q[2]}. ${q[3]}.</div>${TX.now[i]?`<p style="margin:8px 0 0">${TX.now[i]}</p>`:''}<div class="stats">${AT.map((a,j)=>`<span><b>${atr(i,j)}</b>${a}</span>`).join('')}</div><div class="chips" aria-label="${d.c[i]} of 5 chips">${[0,1,2,3,4].map(j=>`<i class="${j<d.c[i]?'on':''}"></i>`).join('')}</div><div class="row"><button data-a="chip" data-i="${i}" data-v="-1" ${d.c[i]?'':'disabled'}>Lose a chip</button><button data-a="chip" data-i="${i}" data-v="1" ${d.c[i]>4?'disabled':''}>Gain a chip</button>${d.c[i]?'':`<button class="go" data-a="chip" data-i="${i}" data-v="2">Revive with 2</button>`}${i===3?`<button data-a="heal" ${d.heal[k]||!d.c[3]?'disabled':''}>${d.heal[k]?'Heal used this scene':'Heal a friend: +2'}</button>`:''}</div></div>`).join('');
+ $('chap').innerHTML=(TX.tale.length?`<details><summary>The story so far</summary>${TX.tale.map(q=>`<p>${q}</p>`).join('')}</details>`:'')+`<p>Each chapter keeps its own progress. Chips, gold and items stay with the heroes.</p><div class="row">${[1,2].map(n=>`<button data-a="camp" data-v="${n}" ${n===d.camp?'class="go" aria-pressed="true"':''}>${n}. ${CAMP[n].TX.title}</button>`).join('')}</div>`;
+ $('gl').innerHTML=games();
+ $('mkp').innerHTML=H.map((q,i)=>`<div class="gd"><b>${q[0]}</b><b class="gn">${GEAR[i].gold}</b>${[-1,1,5].map(n=>`<button data-gold="${n}" data-i="${i}" aria-label="${q[0]} ${n>0?'gains':'loses'} ${Math.abs(n)} gold">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>`).join('')+'<div class="row" style="margin-top:12px"><button class="go" data-gold="5">Give everyone 5</button><button data-gold="1">Give everyone 1</button></div>';
+ $('mkw').innerHTML=H.map((q,i)=>`<button data-who="${i}" ${i===buyer?'class="go" aria-pressed="true"':''}>${q[0]}</button>`).join('');$('mks').innerHTML=shopHTML(GEAR[buyer],d.c[buyer]);const mo=$('me').open;showFig($('fig'),mo?3:buyer,GEAR[mo?3:buyer].items,mo||d.tab==='market');mine();
+ $('undo').disabled=!d.u.length;save()};
+const pay=(t,f)=>{const o=H.map((q,i)=>[`${q[0]} (${d.c[i]})`,i]).filter(q=>d.c[q[1]]>1),w=H.map((q,i)=>i).filter(i=>own(GEAR[i],'scroll'));ask(o.length||w.length?t:'Nobody has a chip to spare.',[...w.map(i=>[`${H[i][0]}’s scroll (free)`,()=>{mark();spendItem(i,'scroll');f();draw()}]),...o.map(([l,i])=>[l,()=>{mark();d.c[i]--;f();draw()}])])};
+// Games tab: [stage, name, objects, what it is, objective, if they win, if they lose]
+let GM=[
+[0,'Choose your hero object','Anything in the house','Each player finds one object that stands for their hero tonight.','Be back with an object within 2 minutes.','They introduce their hero with it.','Nothing is lost. They pick whatever is nearest.'],
+[1,'The liar’s gate','Playing cards: 10, Jack, Queen, King and Ace','A logic puzzle. Five stone faces each make a claim about the order of the cards, and one is lying.','Put the five cards in the right order, from left to right.','The gate opens.','A wrong answer costs the group 1 chip. They try again.'],
+[2,'Distract the Sentinel','Guitar, or anything noisy','The Sentinel is blind and hunts by sound, so noise turns its back to them.','Work out that it listens, then make a noise during the fight.','Its number drops from 7 to 6 for the next attack, which removes 1 extra health.','There’s no way to fail. It always works.'],
+[2,'The Horn of Oaths','A beer or soft drink each, and something to pierce the cans','After the fight, a champion drinks to open the way out. Anyone else may join in, and soft drinks or water count the same.','Finish the drink in one go, then swear an oath aloud: “I swear that tonight I will...”','Each hero who finishes gains 1 chip, once.','Nothing is lost.'],
+[3,'The breath bridge','One sheet of A4, scissors, two stacks of books, tennis ball and the rest of the cards','They build a paper bridge across a 25 cm gap. No tape or glue, and nobody may hold or weigh down the paper.','Hold the tennis ball and the cards for 10 seconds. They have 10 minutes.','They cross safely.','Every hero loses 1 chip, but nobody drops below 1.'],
+[4,'The sleeping camp','Phone, paper and pens','A mystery and a code, against an 8-minute timer.','Work out what made the camp ill, get everyone out, then decode the last page of the journal.','They learn the truth, and Corin wakes.','Each time the timer runs out, every hero loses 1 chip, but nobody drops below 1.'],
+[5,'Darts at the wound','Darts and dartboard','The dartboard is the wound in Veyra’s chest. Any hero can choose this on their turn, once in the fight.','Land three darts in the scoring area.','Each dart that lands removes 2 health. If they’re healing her, one landing can help the climb instead.','A miss does nothing.'],
+[5,'Dragon fire','Tennis ball and racket','Veyra breathes fire, so everyone steps out to the garden. The fight guide tells you when.','Each hero bounces the ball on the racket 10 times.','They escape the fire.','Anyone who drops it loses 1 chip.'],
+[5,'Calm the dragon','Guitar, or honest words','The first step to healing her or making a bargain, instead of killing her.','Two different heroes each roll Heart against 6.','She is calm, and they can bargain with her.','The turn is used. Another hero can try.']];
+let OBJ=[['Pink chips, 5 each',[0,1,2,3,4,5]],['The dice',[0,1,2,3,4,5]],['Guitar',[0,2,5]],['Playing cards',[1,3]],['Drinks, one each',[0,2,5,6]],['Something to pierce cans',[2]],['Torch and dice tray',[2]],['One sheet of A4 and scissors',[3]],['Stacks of books',[3]],['Tennis ball',[3,5]],['Paper and pens',[4]],['Darts and dartboard',[5]],['Tennis racket',[5]],['Braai, lit early',[5]]];
+let TX={ch:'Chapter one',title:'The Forgotten Oath',horn:'Horn of Oaths',hs:'Horn',noise:'Make noise to distract it',noiseM:'The din echoes off every pillar. The helm swings towards it, and its back is exposed. The next attack is easier and hits for 1 extra.',oath:'Invoke the old oath',oathM:'The giant hesitates, as if it remembers. 4 health gone.',foe:['The Sentinel','Veyra'],
+ brT:'Dragon fire',brP:'Step out to the garden. Each hero must bounce the tennis ball on the racket <b>10 times</b>. Tap anyone who fails.',brM:' Then she breathes in, and the dark turns gold.',brX:'The fire dies down. The air still shimmers.',burn:'burned',
+ bar:'They agree a bargain',barM:'The fighting stops. Settle the terms together, then move on to Dawn.',dc:'Healing her instead? If at least one landed:',dcB:'Use it to help the climb',dcM:'The way to the wound lies open.',d1:'health gone. The mountain shakes with her roar.',d0:'The shots glance off her scales.',heal:'Healing',
+ st:['She turns her head a little. She is listening.','She lowers her head to the stone. She is calm. She could be bargained with now.','A foothold, then another. The heat is terrible.','The wound is within reach.','The memory shifts. It is as heavy as a village.','It comes out like a splinter of light, and for a moment you hear thirty-one voices.'],
+ end:['The Sentinel sinks to one knee and does not rise. Read its last words from the notes.','Veyra falls. The voices stop, all at once, and the mountain is silent.','The wound closes. Every stolen memory pours out of the mountain like light, and flies home. She is healed.'],
+ f0:'It is one line of a lost oath. Ask someone to write the lines down as they find them, but don’t say what they are for.',f1:'Another line of the lost oath. If they missed the object, read this anyway: they see the words too late to keep the relic.',f6:'That completes the oath. Everyone reads it aloud together:',fin:'“This is the oath the old order swore, and the world forgot. Tonight, you kept it.”',
+ end7:'<h2>The tale is told</h2><p>Well done, Dungeon Master.</p>',tale:[],now:['','','',''],bio:'<p>A battlefield healer turned wanderer.</p><p><b>Flaw:</b> you swear you’re retired.</p><p><b>You want</b> to save the one patient you lost.</p>',
+ sec:['The patient you lost was Veyra. You may calm her, but let the others draw out the memory.','You cut the bridge a year ago. Your initials are on the axe. Jamison truthfully doesn’t remember.','Fight, heal and talk, but don’t solve puzzles or cast the deciding vote.']};
+const CAMP={1:{S,R,G,D,E,A,NM,OATH,FOUND,LINK,F,KNOW,NEXT,STEP,OPEN,HORN,GM,OBJ,WH,TX,LINES}};
+/*CHAPTER2*/
+let campOn=0;
+const useCamp=n=>{campOn=n;({S,R,G,D,E,A,NM,OATH,FOUND,LINK,F,KNOW,NEXT,STEP,OPEN,HORN,GM,OBJ,WH,TX,LINES}=CAMP[n]);pan='';delete $('art').dataset.k;delete $('bart').dataset.k;
+ $('exl').innerHTML=E.map((q,i)=>`<div class="ex" id="ex${i}"><h2>${i+1}. ${S[i].n}</h2><p class="where">${R[i].r}</p>${q.l.map(l=>`<div class="ln"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}<div class="out"><div class="box"><h3>If it goes well</h3>${q.b}</div><div class="box"><h3>If it goes badly</h3>${q.w}</div><div class="box"><h3>What they can gain</h3>${q.p}</div></div></div>`).join('');
+ $('route').innerHTML=R.map((q,i)=>`<li><b>${q.r}:</b> ${q.h}, for ${S[i].n}</li>`).join('')};
+// Each chapter keeps its own progress in d.sv. Chips, gold and items belong to the heroes, so they carry over.
+const toCamp=n=>{const {u,tab,c,sv,camp,...rest}=d,all={...sv,[camp]:{...rest,roll:null,end:0,left:0}},was=all[n]||{};delete all[n];d={...fresh(n),...was,camp:n,sv:all,u:[],tab:'story',c}};
+const games=()=>`<div class="box"><h3>Objects to have ready</h3><p>The numbers are the stages that use each one. The current stage is lit up.</p><div class="objs">${OBJ.map(o=>`<div><span>${o[0]}</span><span class="stg">${o[1].map(n=>`<i class="${n===d.s?'on':''}" title="${R[n].r}">${n+1}</i>`).join('')}</span></div>`).join('')}</div></div>
+<div class="gms">${GM.map(g=>`<article class="box${g[0]===d.s?' here':''}"><p class="where">Stage ${g[0]+1}: ${R[g[0]].r}, ${R[g[0]].h}</p><h2>${g[1]}</h2><p class="objx"><b>Use:</b> ${g[2]}</p><p><b>What it is:</b> ${g[3]}</p><p><b>Objective:</b> ${g[4]}</p><p><b>If they do it:</b> ${g[5]}</p><p><b>If they don’t:</b> ${g[6]}</p><button data-a="go" data-v="${g[0]}">Go to stage ${g[0]+1}</button></article>`).join('')}</div>
+<div class="box"><h3>The riddle hunt, in every stage</h3><p>Read the riddle once. They have one minute to find the object. Stages 1 to 6 each win a relic, which adds 1 to any one roll. Make sure these can be found:</p><div class="objs">${R.map((q,i)=>`<div><span><b>${q.a}</b><br>${q.h[0].toUpperCase()+q.h.slice(1)}</span><span class="stg"><i class="${i===d.s?'on':''}">${i+1}</i></span></div>`).join('')}</div></div>`;
+const act={
+ go(v){d.tab='story';if(d.s===+v){draw();scrollTo(0,0)}else act.scene(v)},
+ rl(v){if(v==='undo')return $('undo').click();const r=d.roll;
+  if(v==='close'){d.roll=null;return draw()}
+  if(/^[ox]\d+$/.test(v)){const x=v[0]==='x',q=x?0:D[d.s][+v.slice(1)];d.roll={q:x?'x':+v.slice(1),n:x?+v[1]:q[3],al:x?[0,1,2,3]:q[4],i:null,a:0};return draw()}
+  if(/^h\d$/.test(v)){r.i=+v[1];r.a=best(r.i,r.al);return draw()}
+  if(/^a\d$/.test(v)){r.a=+v[1];return draw()}
+  mark();if(v.startsWith('die')){r.v=atr(r.i,r.a);r.d=rolled(v)}else if(v==='coin'){spendItem(r.i,'coin');r.z=(r.z||0)+1}else if(v==='relic'){d.rel[relic()]=2;r.x=(r.x||0)+1}else if(v==='take')r.k='Take';else if(v==='boom'){r.k='Boom';d.c[r.i]=Math.max(0,d.c[r.i]-1)}draw()},
+ scene(v){pan='';d.roll=null;d.s=+v;d.end=0;d.left=0;draw();scrollTo(0,0)},
+ drop(){drop(true)},
+ show(){$('table').hidden=false;$('table').scrollTop=0},
+ f(v){fa(v)},
+ ex(){d.tab='examples';draw();$('ex'+d.s).scrollIntoView()},
+ tick(v){const a=d.done[d.s]||[],i=+v,on=!a.includes(i);d.done[d.s]=on?[...a,i]:a.filter(z=>z!==i);draw();const n=on?document.querySelector('.st.now'):$('st'+i);if(n)n.scrollIntoView({block:'center',behavior:'smooth'})},
+ camp(v){if(+v===d.camp)return;ask(`Open ${CAMP[v].TX.title}? Your place in this chapter is kept.`,[['Open it',()=>{toCamp(+v);draw();scrollTo(0,0)}]])},
+ setout(){mark();d.c=[3,5,5,5];draw()},
+ rest(){mark();d.c=[5,5,5,5];draw()},
+ rel(v){mark();d.rel[v]=1;draw()},
+ spend(v){mark();d.rel[v]=2;draw()},
+ undo(){$('undo').click()},
+ hit(v){mark();d.hp[d.s]=Math.min(S[d.s].hp,Math.max(0,d.hp[d.s]-v));draw()},
+ lead(){mark();d.lead[d.s]=H[Math.floor(Math.random()*3)][0];draw()},
+ call(){const i=H.findIndex(q=>q[0]===d.lead[d.s]);if(d.c[i]<2)return ask(`${H[i][0]} can’t spend their last chip.`,[]);ask(`Spend 1 of ${H[i][0]}’s chips to call in a friend?`,[['Spend it',()=>{mark();d.c[i]--;draw()}]])},
+ hint(){pay('Who pays 1 chip for the hint?',()=>{d.hint[d.s]=(d.hint[d.s]||0)+1})},
+ chip(v,i){mark();d.c[i]=Math.min(5,Math.max(0,d.c[i]+ +v));draw()},
+ heal(){ask('Who does Brother Jamison heal?',H.slice(0,3).map((q,i)=>[`${q[0]} (${d.c[i]})`,()=>{mark();d.c[i]=Math.min(5,d.c[i]+2);d.heal[d.s]=1;draw()}]))},
+ time(){if(d.end){d.left=left();d.end=0}else d.end=Date.now()+(d.left||S[d.s].time*60)*1000;draw()},
+ retime(){d.end=0;d.left=0;draw()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v,+b.dataset.i)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{d.tab=b.dataset.t;draw();scrollTo(0,0)});
+$('market').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;if(q.who){buyer=+q.who;$('mkm').textContent='';return draw()}
+ const w=SHOP.find(z=>z[0]===(q.buy||q.use)),c=q.gold?['gold',{n:+q.gold,...(q.i?{i:+q.i}:{})}]:w?[q.buy?'buy':'use',{i:buyer,item:w[0]}]:0;if(!c)return;b.disabled=true;
+ try{const x=await window.OATH.api(...c);if(x.g)GEAR=x.g;$('mkm').textContent=x.error||(w?`${H[buyer][0]} ${q.buy?'bought':'used'}: ${w[1]}`:'')}catch{$('mkm').textContent='Can’t connect. Try again.'}draw()});
+$('back').onclick=()=>{$('table').hidden=true};
+$('undo').onclick=()=>{const p=d.u.pop();if(p)Object.assign(d,JSON.parse(p));draw()};
+$('full').onclick=()=>{mark();d.c=[5,5,5,5];draw()};
+$('reset').onclick=()=>ask('Start this chapter again? Everyone’s gold goes back to 10, and their items are cleared.',[['Start again',()=>{d={...fresh(d.camp),sv:d.sv,c:d.camp===2?[3,5,5,5]:[5,5,5,5]};window.OATH.api('newgame').then(x=>{if(x.g)GEAR=x.g;draw()}).catch(()=>{});draw()}]]);
+$('bits').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-(i*2.3)%14}s;scale:${.5+(i%4)*.3}"></i>`).join('');
+$('bbar').onclick=e=>{const b=e.target.closest('[data-b]');if(b)bk[b.dataset.b]()};
+for(const t of ['pointermove','pointerdown'])$('drop').addEventListener(t,wake);
+addEventListener('keydown',e=>{if($('drop').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const f={ArrowLeft:'prev',ArrowRight:'next',t:'text',p:'hand',r:'rid',f:'full',Escape:'exit'}[e.key.length<2?e.key.toLowerCase():e.key];if(f){e.preventDefault();bk[f]()}else wake()});
+addEventListener('hashchange',()=>drop(location.hash==='#backdrop'));
+setInterval(()=>{if(S[d.s].time&&d.end)$('bclk').textContent=left()?clock(left()):'Time’s up';if(d.end)for(const c of document.querySelectorAll('.clk')){const n=left();c.textContent=n?clock(n):'Time’s up'}},500);
+const hot=window.claude?.hot;
+const start=x=>{let o=null;if(x&&x.c)o=x;if(o&&o.c)d={...fresh(),...o};draw();if(location.hash==='#backdrop')drop(true)};
+hot?.snapshot?.(()=>d);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
