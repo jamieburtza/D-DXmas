@@ -4,12 +4,12 @@ A homemade, simplified D&D game for four friends, played around the house. Playe
 
 Play it at https://the-forgotten-oath-burt.netlify.app
 
-> **Players, stop here.** The files in `source` hold every answer and both endings.
+> **Players, stop here.** The files in `source` hold every answer and every ending.
 
 ## Chapters
 
 1. **The Forgotten Oath**: `source/dm-base.html`
-2. **The Last Ember**: `source/chapter2.js`
+2. **The Last Ember**: `source/chapter2.js`. Holly narrates, and Navi, Georgie and Jamie play
 
 ## What is where
 
@@ -48,7 +48,7 @@ Then open http://localhost:8099, or run a test in a second terminal. Restart the
 python3 test_fight.py http://localhost:8099/
 ```
 
-`test_ch2.py` needs the server started with `LEGACY=1`, which loads a finished chapter one first.
+Holly has the narrator role, set in `oath_members`. `test_ch2.py` needs the server started with `LEGACY=1`, which loads a finished chapter one first.
 
 ## Publish
 

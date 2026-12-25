@@ -13,7 +13,7 @@ const sy={v:0,c:[5,5,5,5],last:'',busy:0,t:0,members:[]};
 const docOf=()=>{const {u,tab,c,...o}=d;return o};
 const pubRoll=()=>{const k=d.s,f=d.f[k],on=f&&f.p!=='end',r=d.roll&&d.roll.i!=null?d.roll:f&&f.p==='roll'?{i:f.t,a:f.at,n:need(f),y:f.y?1:0}:f&&f.r;
  return {foe:on?[S[k].foe,k===2&&!f.n?7:6,d.hp[k],S[k].hp,f.p==='end'||f.p==='breath'||!opening(f)?'':opening(f)[0],f.t,f.g?1:0,f.h?1:0,f.p==='act'?1:0]:null,roll:r?{v:r.v??atr(r.i,r.a),i:r.i,a:r.a,n:r.n,d:r.d||0,y:r.y||0,x:(r.x||0)+(r.z||0),t:r.d?tot(r):0,ok:r.d?(r.k==='Take'||hits(r)?1:0):0,k:r.k||''}:null}};
-const pubOf=()=>{const k=d.s,x=S[k];return {...pubRoll(),k:k+(d.camp-1)*7,tale:TX.tale,name:x.n,place:R[k].r,goal:G[k],rel:Object.keys(d.rel).map(i=>[NM[i],d.rel[i]]),push:d.push==='text'?paras(x.read):d.push==='rid'?rid(k):d.push==='hand'?(k===2?HORN:x.hand||''):''}};
+const pubOf=()=>{const k=d.s,x=S[k];return {...pubRoll(),k:k+(d.camp-1)*7,tale:TX.tale,party:PT(),name:x.n,place:R[k].r,goal:G[k],rel:Object.keys(d.rel).map(i=>[NM[i],d.rel[i]]),push:d.push==='text'?paras(x.read):d.push==='rid'?rid(k):d.push==='hand'?(k===2?HORN:x.hand||''):''}};
 const adopt=x=>{if(x.error==='signin')return LIVE.out();if(x.error||x.same)return;const f=!sy.v;sy.v=x.v;sy.c=x.c;sy.members=x.members;const gw=JSON.stringify(GEAR);if(x.g)GEAR=x.g;if(f&&!Object.keys(x.doc).length){d.c=[...x.c];return draw()}
  const was=JSON.stringify([docOf(),d.c]),{tab,u}=d;d={...fresh(),...x.doc,c:[...x.c],tab,u};sy.last=JSON.stringify(docOf());$('plog').textContent=(x.log||[]).join(' · ')||'Nothing yet.';
  if(!x.doc.camp){d.camp=1;d.sv={};toCamp(2)}

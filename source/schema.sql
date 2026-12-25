@@ -4,7 +4,7 @@ create table if not exists public.oath_sessions(token_hash text primary key,memb
 create table if not exists public.oath_log(id bigint generated always as identity primary key,at timestamptz not null default now(),line text not null);
 alter table public.oath_game enable row level security;alter table public.oath_members enable row level security;alter table public.oath_sessions enable row level security;alter table public.oath_log enable row level security;
 revoke all on public.oath_game,public.oath_members,public.oath_sessions,public.oath_log from public,anon,authenticated;
-insert into public.oath_members(id,name,role) values(0,'Navi','player'),(1,'Georgie','player'),(2,'Holly','player'),(3,'Jamie','dm') on conflict do nothing;
+insert into public.oath_members(id,name,role) values(0,'Navi','player'),(1,'Georgie','player'),(2,'Holly','dm'),(3,'Jamie','player') on conflict do nothing;
 insert into public.oath_game(id) values(1) on conflict do nothing;
 alter table public.oath_members add column if not exists gold int not null default 10 check(gold between 0 and 99),add column if not exists items jsonb not null default '{}';
 create or replace function public.oath(a text,t text default null,p jsonb default '{}') returns jsonb language plpgsql security definer set search_path='' as $f$

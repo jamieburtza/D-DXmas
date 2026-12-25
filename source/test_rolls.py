@@ -6,7 +6,7 @@ with P() as p:
   b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');er=[]
   def pg(w,h):
     g=b.new_context(viewport={'width':w,'height':h}).new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:er.append(str(e)));g.goto(U,wait_until='domcontentloaded');return g
-  d=pg(1440,900);d.click('[data-w=Jamie]');d.wait_for_selector('#steps button');d.wait_for_function("document.getElementById('lv').textContent==='Live'");d.wait_for_timeout(500);d.click('nav [data-t=party]');d.click('[data-a=camp][data-v="1"]');d.click('#db button:first-child')
+  d=pg(1440,900);d.click('[data-w=Holly]');d.wait_for_selector('#steps button');d.wait_for_function("document.getElementById('lv').textContent==='Live'");d.wait_for_timeout(500);d.click('nav [data-t=party]');d.click('[data-a=camp][data-v="1"]');d.click('#db button:first-child')
   n=pg(390,844);n.click('[data-w=Navi]');n.wait_for_selector('.chips')
   R=lambda v:d.click(f'[data-a=rl][data-v={v}]');F=lambda v:d.click(f'[data-a=f][data-v={v}]')
   box=lambda:d.inner_text('.rollbox').replace('\n',' ')

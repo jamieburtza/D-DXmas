@@ -3,18 +3,18 @@ import sys
 from playwright.sync_api import sync_playwright as P
 U=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8099/'
 with P() as p:
-  b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);er=[]
+  b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);er=[]
   def pg(w,h):
     g=b.new_context(viewport={'width':w,'height':h},has_touch=w<500).new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:er.append(str(e)));g.goto(U,wait_until='domcontentloaded');return g
   def ck(n,ok,i=''):print('PASS' if ok else 'FAIL',n,i,flush=True)
-  d=pg(1440,900);d.click('[data-w=Jamie]');d.wait_for_function("document.getElementById('lv')?.textContent==='Live'");d.wait_for_timeout(300)
+  d=pg(1440,900);d.click('[data-w=Holly]');d.wait_for_function("document.getElementById('lv')?.textContent==='Live'");d.wait_for_timeout(500);d.click('nav [data-t=party]');d.click('[data-a=camp][data-v="1"]');d.click('#db button:first-child');d.wait_for_timeout(300)
   n=pg(390,844);n.click('[data-w=Navi]');n.wait_for_selector('.chips');n.click('nav [data-t=shop]')
   ck('starts with 10',n.inner_text('.purse').startswith('10'));n.click('[data-buy=might]');n.wait_for_function("document.querySelector('.purse b').textContent==='2'")
   ck('gauntlets owned',n.inner_text('[data-buy=might]').lower()=='owned');ck('too poor',n.is_disabled('[data-buy=crown]'))
   ck('server refuses overspend','error' in n.evaluate("fetch('/rest/v1/rpc/oath',{method:'POST',body:JSON.stringify({a:'buy',t:localStorage.getItem('oath-token'),p:{item:'wings'}})}).then(r=>r.json())"))
   ck('players cannot mint gold','error' in n.evaluate("fetch('/rest/v1/rpc/oath',{method:'POST',body:JSON.stringify({a:'gold',t:localStorage.getItem('oath-token'),p:{n:50}})}).then(r=>r.json())"))
   n.screenshot(path='s1.png');n.click('nav [data-t=hero]');ck('Might now 4','+4' in n.inner_text('#hero'))
-  d.click('nav [data-t=market]');d.wait_for_timeout(2500);ck('DM sees 2 gold',d.locator('.gn').first.inner_text()=='2')
+  d.click('nav [data-t=market]');d.wait_for_function("document.querySelector('.gn').textContent==='2'",timeout=20000);ck('DM sees 2 gold',d.locator('.gn').first.inner_text()=='2')
   for _ in range(4):d.click('[data-gold="5"]:not([data-i])');d.wait_for_timeout(250)
   n.click('nav [data-t=shop]');n.wait_for_function("document.querySelector('.purse b').textContent==='22'");ck('gold arrives',True)
   for k in('wings','potion','coin'):n.click(f'[data-buy={k}]');n.wait_for_timeout(350)

@@ -70,7 +70,7 @@ dialog{background:var(--up);color:var(--ink);border:1px solid var(--line);border
 <section id="story"><div id="steps" aria-label="Scenes"></div><div class="art" id="art" style="margin-top:10px"></div><div id="head"></div><div id="scene"></div></section>
 <section id="party" class="pad" hidden><h1>The party</h1><p>Five chips each. The app and the real chips should match.</p><div class="box"><h3>Chapters</h3><div id="chap"></div></div><div id="heroes"></div><div class="row"><button id="undo">Undo last change</button><button id="full">Restore everyone to 5</button><button id="reset">Start a new game</button></div></section>
 <section id="games" class="pad" hidden><h1>The games</h1><p>Every real game and object for tonight, in the order you’ll use them. Answers are in here, so keep this tab to yourself.</p><div id="gl"></div></section>
-<section id="market" class="pad" hidden><h1>The market</h1><p>Everyone starts with 10 gold. Hand out more whenever they earn it: about 5 each after every stage works well.</p><div class="mk"><div><div class="box"><h3>Gold</h3><div id="mkp"></div></div>__FIGBOX__</div><div><h3>Shop for a hero</h3><p>Players buy on their own phones. Use this for Jamison, or to buy something for someone.</p><div class="row" id="mkw"></div><p id="mkm" role="status" style="font-weight:700;min-height:1.6em;margin:10px 0 0"></p><div id="mks"></div></div></div></section>
+<section id="market" class="pad" hidden><h1>The market</h1><p>Everyone starts with 10 gold. Hand out more whenever they earn it: about 5 each after every stage works well.</p><div class="mk"><div><div class="box"><h3>Gold</h3><div id="mkp"></div></div>__FIGBOX__</div><div><h3>Shop for a hero</h3><p>Players buy on their own phones. Use this to buy something for someone.</p><div class="row" id="mkw"></div><p id="mkm" role="status" style="font-weight:700;min-height:1.6em;margin:10px 0 0"></p><div id="mks"></div></div></div></section>
 <section id="examples" class="pad" hidden><h1>How each level could play out</h1><p>These are samples, not scripts. Your players will surprise you. The answers are in here, so keep this tab to yourself.</p>
 <div class="box"><h3>Which die, when?</h3>
 <div class="use"><span class="die no">No roll</span><p>Talking, looking, easy actions and puzzles. It just happens.</p></div>
@@ -96,7 +96,7 @@ dialog{background:var(--up);color:var(--ink);border:1px solid var(--line);border
 <ul><li><b>Red:</b> it hits. The hero who just acted loses a chip.</li><li><b>White:</b> it misses.</li><li><b>Yellow:</b> it stumbles. The next hero adds 1.</li></ul>
 <h3>Knocked out</h3><p>At zero chips you are down, not dead. A friend spends a turn to bring you back with 2. If everyone falls, you all wake with 3 chips and the monster gets back 3 health.</p>
 <h3>Puzzles and calling for help</h3><p>The app picks a leader at random. They start alone. Each friend they call in costs the leader 1 chip. Hints also cost 1 chip. Nobody can spend their last chip.</p>
-<h3>Jamie's two jobs</h3><p>Jamie runs the world and plays Brother Jamison. He knows the answers, so Jamison fights, heals and talks, but never helps with a puzzle or casts the deciding vote.</p>
+<h3>Who narrates?</h3><p><b>Chapter one:</b> Jamie runs the world and also plays Brother Jamison, who fights, heals and talks, but never helps with a puzzle or casts the deciding vote.</p><p><b>Chapter two:</b> Holly runs the world, and speaks as Hollis from her sickbed. Navi, Georgie and Jamie play the three heroes, and Jamie can join in with everything.</p>
 </section></main>
 <nav><button data-t="story">Story</button><button data-t="party">Party</button><button data-t="games">Games</button><button data-t="market">Market</button><button data-t="examples">Examples</button><button data-t="rules">Rules</button></nav>
 <div id="table" hidden><div><div class="art" id="tart"></div><div class="pad" id="ttext"></div><div class="pad"><button id="back">Back to DM notes</button></div></div></div>
@@ -204,8 +204,10 @@ const sum=r=>`${H[r.i][0]}’s ${AT[r.a]}: ${r.d} + ${r.v??atr(r.i,r.a)}${r.y?' 
 const relic=()=>Object.keys(d.rel).find(i=>d.rel[i]===1);
 const faces=(a,v)=>`<div class="dice">${[1,2,3,4,5,6].map(n=>`<button data-a="${a}" data-v="${v}${n}" aria-label="Rolled ${n}">${n}</button>`).join('')}<button data-a="${a}" data-v="${v}R" class="go">Roll it here</button></div>`;
 const rolled=v=>v.at(-1)==='R'?1+Math.floor(Math.random()*6):+v.at(-1);
-const HP={1:{2:8,5:16},2:{2:10,5:18}};
+const HP={1:{2:8,5:16},2:{2:8,5:14}};
 const fresh=(n=2)=>({camp:n,sv:{},s:0,roll:null,tab:'story',c:[5,5,5,5],hp:{...HP[n]},hint:{},lead:{},heal:{},f:{},rel:{},done:{},end:0,left:0,u:[]});
+// Who is playing: chapter two has three heroes, and Holly narrates
+const PT=()=>TX.party||[0,1,2,3],inP=i=>PT().includes(i);
 let d=fresh();
 const save=()=>{try{localStorage.setItem('last-ember',JSON.stringify(d))}catch{}};
 const mark=()=>{const {u,...r}=d;d.u=[...u,JSON.stringify({c:r.c,hp:r.hp,hint:r.hint,lead:r.lead,heal:r.heal,f:r.f,rel:r.rel,roll:r.roll||null})].slice(-30)};
@@ -226,19 +228,19 @@ const fits=(f,a)=>!!opening(f)?.[1].includes(a),dmg=(f,a)=>Math.min(3,1+(f.n?1:0
 let LINES={red:['The blow lands hard and drives you to your knees.','You see it coming, but not in time.','Stone splinters. So, very nearly, do you.'],white:['It strikes only stone. Dust rains from the roof.','You feel the wind of it pass your face.','You throw yourself aside just in time.'],yellow:['It overreaches and staggers. There is an opening.','It falters, and for a moment it is unguarded.']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const did=f=>f.st.slice((f.st.length>>1)*2).includes(f.t);
-const need=f=>f.a==='virus'?6:f.a==='step'?STEP[f.st.length>>1][1]:f.a==='oath'?7:d.s===2&&!f.n?7:6;
-const allow=f=>f.a==='virus'?[2]:f.a==='step'?STEP[f.st.length>>1][2]:f.a==='oath'?[3]:[0,1,2,3];
+const need=f=>f.a==='step'?STEP[f.st.length>>1][1]:f.a==='oath'?7:d.s===2&&!f.n?7:6;
+const allow=f=>f.a==='step'?STEP[f.st.length>>1][2]:f.a==='oath'?[3]:[0,1,2,3];
 const fight=()=>{const k=d.s,f=d.f[k],drg=k===5;
  if(!f)return `<h3>Fight guide</h3><p>Press this when the first blow is struck. It walks you through every turn.</p>${B('Start the fight','start',1)}`;
  const w=H[f.t],nm=w[0],m=f.m?`<p class="say">${f.m}</p>`:'',un=d.u.length?`<button data-a="undo">Undo</button>`:'';
  let h='';
  if(f.p==='end')h=`<h3>The fight is over</h3>${m}<div class="row">${B('Fight again','again')}${un}</div>`;
- else if(f.p==='breath')h=`<h3>${TX.brT}</h3>${m}<p>${TX.brP}</p><div class="row">${H.map((q,i)=>B(q[0]+(f.burn.includes(i)?': '+TX.burn:''),'burn'+i,0,f.burn.includes(i)||!d.c[i])).join('')}${B('Everyone has tried','cool',1)}${un}</div>`;
+ else if(f.p==='breath')h=`<h3>${TX.brT}</h3>${m}<p>${TX.brP}</p><div class="row">${H.map((q,i)=>!inP(i)?'':B(q[0]+(f.burn.includes(i)?': '+TX.burn:''),'burn'+i,0,f.burn.includes(i)||!d.c[i])).join('')}${B('Everyone has tried','cool',1)}${un}</div>`;
  else if(f.p==='act'){h=`<h3>${nm}'s turn</h3>${m}${opening(f)?`<p><b>Read the warning:</b></p>${say(`<p>${opening(f)[0]}</p>`)}<p><b>Opening: ${opening(f)[1].map(a=>AT[a]).join(' or ')}.</b> ${opening(f)[2]}</p>`:''}${f.h?`<p><b>${nm} has been set up:</b> add 1, and a hit removes 1 extra health.</p>`:''}<p class="need">Ask: "${w[1].split(' ')[f.t===3?1:0]}, do you strike, guard, or set up a friend? How?"</p><div class="row">${B('Strike','attack',1)}${B('Guard','guard',1,f.g)}${B('Set up a friend','setup',1)}</div><p style="margin-top:12px">Or something special:</p><div class="row">`;
   if(!drg)h+=B(TX.noise,'noise',0,f.n)+(f.t===0?B(TX.oath,'oath',0,f.oath):'');
   else h+=B(STEP[f.st.length>>1][0],'step',1,did(f))+B('Throw the darts','darts',0,f.dt)+(f.st.length>1?B(TX.bar,'bargain'):'');
-  if(d.camp===2)h+=f.t===1?B('Twin daggers','twin',0,f.twu):f.t===2?B('Virus spell','virus',0,f.viu):'';
-  h+=H.map((q,i)=>d.c[i]||i===f.t?'':B('Revive '+q[0],'rev'+i)).join('')+(f.t===3?H.slice(0,3).map((q,i)=>d.c[i]&&d.c[i]<5?B('Heal '+q[0],'heal'+i,0,d.heal[k]):'').join(''):'')+B('Do something else','other')+un+'</div>';
+  if(d.camp===2)h+=(f.t===1?B('Twin daggers','twin',0,f.twu):'')+B('Throw Hollis’s vial','virus',0,f.viu);
+  h+=H.map((q,i)=>!inP(i)||d.c[i]||i===f.t?'':B('Revive '+q[0],'rev'+i)).join('')+(f.t===3?H.slice(0,3).map((q,i)=>inP(i)&&d.c[i]&&d.c[i]<5?B('Heal '+q[0],'heal'+i,0,d.heal[k]):'').join(''):'')+B('Do something else','other')+un+'</div>';
   if(drg&&did(f))h+=`<p style="margin-top:10px">${nm} has already helped with this stage. A different hero must finish it, so ${nm} can guard or set up a friend.</p>`}
  else if(f.p==='roll'){const al=allow(f),v=atr(f.t,f.at),nd=need(f);h=`<h3>${nm} rolls against ${nd}</h3>${al.length>1?'<p>Which attribute fits what they described?</p>':''}<div class="row">${al.map(a=>`<button data-a="f" data-v="at${a}" ${a===f.at?'class="go" aria-pressed="true"':''}>${AT[a]} +${atr(f.t,a)}${f.a==='attack'&&fits(f,a)?' (opening)':''}</button>`).join('')}</div><p class="need" style="margin-top:12px">Die + ${v} ${AT[f.at]}${f.y?f.h?' + 1 set up':' + 1 stumble':''}, against ${nd}</p><p>They need ${Math.max(1,Math.min(6,nd-v-(f.y?1:0)))} or more on the die.${f.a==='attack'?` <b>A hit removes ${dmg(f,f.at)} health.</b>`:''} Tap what they rolled:</p>${faces('f','die')}${un?`<div class="row" style="margin-top:10px">${un}</div>`:''}`}
  else if(f.p==='push')h=`<h3>${nm} falls short</h3>${f.r?`<p class="need">${sum(f.r)}</p>`:''}<p>Ask: "Do you push your luck?" If yes, roll the <b>Take/Boom</b> die.</p><div class="row">${B('Take','ok',1)}${B('Boom','boom')}${B('Don’t risk it','mon')}${f.r&&relic()?B('Spend a relic: +1','relic'):''}${f.r&&own(GEAR[f.t],'coin')?B(`Spend ${nm}’s lucky coin: +1`,'coin'):''}${un}</div>`;
@@ -255,7 +257,8 @@ const fa=v=>{const k=d.s,drg=k===5;let f=d.f[k];mark();
  else if(v==='ok'&&f.r)f.r.k='Take';else if(v==='boom'&&f.r)f.r.k='Boom';
  if(/^at\d$/.test(v)){f.at=num;return draw()}
  if(v==='twin'){f.twu=1;f.tw=1;v='attack'}else if(v==='attack')f.tw=0;
- if(v==='attack'||v==='step'||v==='oath'||v==='virus'){f.a=v;if(v==='virus')f.viu=1;f.r=null;f.at=best(f.t,allow(f));if(v==='oath')f.oath=1;f.p='roll'}
+ if(v==='virus'){f.viu=1;f.y=0;f.vi=3;toMon('The vial breaks, and Hollis’s virus takes hold. It will remove 1 health after each of the next 3 turns.')}
+ else if(v==='attack'||v==='step'||v==='oath'){f.a=v;f.r=null;f.at=best(f.t,allow(f));if(v==='oath')f.oath=1;f.p='roll'}
  else if(v==='noise'){f.n=1;f.y=0;toMon(TX.noiseM)}
  else if(v==='guard'){f.g=1;f.gb=f.t;f.y=0;toMon(`${hero} takes guard. The next Red is blocked, whoever it is aimed at.`)}
  else if(v==='setup'){f.y=1;f.hn=1;toMon(`${hero} makes a chance for the next hero, who adds 1. If they strike and hit, it removes 1 extra health.`)}
@@ -268,7 +271,6 @@ const fa=v=>{const k=d.s,drg=k===5;let f=d.f[k];mark();
  else if(/^d\d$/.test(v)){hurt(num*2);f.y=0;toMon(num?`${num*2} ${TX.d1}`:TX.d0)}
  else if(v==='ok'){f.y=0;
   if(f.a==='attack'){const n=dmg(f,f.r?.a??f.at);hurt(n);f.n=0;toMon(`${n>2?'A mighty blow!':n>1?'A telling hit!':'A true hit.'} ${n} health gone. Ask ${hero} to describe it.`)}
-  else if(f.a==='virus'){f.vi=3;toMon('The virus takes hold. It will remove 1 health after each of the next 3 turns.')}
   else if(f.a==='oath'){hurt(4);toMon(TX.oathM)}
   else{f.st.push(f.t);toMon(['She turns her head a little. She is listening.','She lowers her head to the stone. She is calm. She could be bargained with now.','A foothold, then another. The heat is terrible.','The wound is within reach.','The memory shifts. It is as heavy as a village.','It comes out like a splinter of light, and for a moment you hear thirty-one voices.'][f.st.length-1])}}
  else if(v==='no'){f.p='push'}
@@ -284,7 +286,7 @@ const fa=v=>{const k=d.s,drg=k===5;let f=d.f[k];mark();
  if(d.hp[k]===0){f.p='end';f.m=TX.end[+drg]}
  else if(f.st.length===6){f.p='end';f.m=TX.end[2]}
  draw()};
-const turn=f=>{if(d.c.every(c=>!c)){d.c=[3,3,3,3];d.hp[d.s]=Math.min(S[d.s].hp,d.hp[d.s]+3);f.m+=' Everyone falls. You wake with 3 chips each, and the enemy has regained 3 health.'}do f.t=(f.t+1)%4;while(!d.c[f.t]);f.h=f.hn||0;f.hn=0;nextOpen(f);f.p='act'};
+const turn=f=>{if(PT().every(i=>!d.c[i])){d.c=[3,3,3,3];d.hp[d.s]=Math.min(S[d.s].hp,d.hp[d.s]+3);f.m+=' Everyone falls. You wake with 3 chips each, and the enemy has regained 3 health.'}do f.t=(f.t+1)%4;while(!inP(f.t)||!d.c[f.t]);f.h=f.hn||0;f.hn=0;nextOpen(f);f.p='act'};
 
 const GL=['M50 22q18 20 6 34 10-2 11-10 8 24-17 30-25-6-17-30 1 10 9 8-6-16 8-32z','M50 24 74 42 65 71H35L26 42zM50 24v0M50 36a12 12 0 1 0 .1 0z','M50 22 72 32v20q0 18-22 27-22-9-22-27V32zM50 32v34M40 44h20','M22 60q12-30 24-30M78 60Q66 30 54 30M46 24l-4 12M54 24l4 12M22 66h56','M26 50q24 22 48 0M32 58l-4 7M44 63l-2 8M56 63l2 8M68 58l4 7M56 30a10 10 0 1 0 6 14 8 8 0 0 1-6-14','M22 50q28-30 56 0-28 30-56 0zM50 34q9 16 0 32-9-16 0-32z','M30 60a20 20 0 0 1 40 0zM50 30v-8M32 38l-6-6M68 38l6-6M22 60h56M30 68h40'];
 const sig=i=>`<svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="38"/>${Array.from({length:24},(_,j)=>`<path transform="rotate(${j*15} 50 50)" d="${['M50 4v7','M48 5l4 6','M48 10l2-6 2 6','M47.5 7.5h5M50 4v7'][(j*5+i)%4]}"/>`).join('')}</g><path d="${GL[i]}"/></svg>`;
@@ -307,7 +309,7 @@ const help=()=>{const k=d.s,x=S[k],h=d.hint[k]||0;return `<p>${d.lead[k]?`<b>${d
 const timer=()=>`<div class="row"><span class="big clk">${clock(left()||(d.end?0:S[d.s].time*60))}</span><button data-a="time">${d.end?'Pause':'Start the timer'}</button><button data-a="retime">Reset</button></div>`;
 const RB=(l,v,go,off)=>`<button data-a="rl" data-v="${v}" ${go?'class="go"':''} ${off?'disabled':''}>${l}</button>`;
 const panel=()=>{const r=d.roll;if(r.d){const ok=hits(r)||r.k==='Take';return `<div class="rollbox"><p class="need">${sum(r)}</p><p class="big">${r.k==='Take'?'Take! It works':ok?'Success':r.k==='Boom'?'Boom! It fails':'Not enough'}</p>${ok||r.k?(r.k==='Boom'?`<p>${H[r.i][0]} loses a chip.</p>`:''):'<p>Push your luck with Take/Boom, spend a relic, or let it fail.</p>'}<div class="row">${ok||r.k?'':RB('Take','take')+RB('Boom','boom')+(relic()?RB('Spend a relic: +1','relic'):'')+(own(GEAR[r.i],'coin')?RB(`Spend ${H[r.i][0]}’s lucky coin: +1`,'coin'):'')}${RB('Finish','close',1)}${RB('Undo','undo')}</div></div>`}
- return `<div class="rollbox"><p>Who is trying it?</p><div class="row">${H.map((q,i)=>RB(q[0],'h'+i,i===r.i,!d.c[i])).join('')}</div>${r.i==null?'':`<p style="margin-top:12px">With which attribute?</p><div class="row">${r.al.map(a=>RB(`${AT[a]} +${atr(r.i,a)}`,'a'+a,a===r.a)).join('')}</div><p class="need" style="margin-top:12px">Die + ${atr(r.i,r.a)} ${AT[r.a]}, against ${r.n}</p><p>Tap what they rolled:</p>${faces('rl','die')}`}<div class="row" style="margin-top:10px">${RB('Cancel','close')}</div></div>`};
+ return `<div class="rollbox"><p>Who is trying it?</p><div class="row">${H.map((q,i)=>!inP(i)?'':RB(q[0],'h'+i,i===r.i,!d.c[i])).join('')}</div>${r.i==null?'':`<p style="margin-top:12px">With which attribute?</p><div class="row">${r.al.map(a=>RB(`${AT[a]} +${atr(r.i,a)}`,'a'+a,a===r.a)).join('')}</div><p class="need" style="margin-top:12px">Die + ${atr(r.i,r.a)} ${AT[r.a]}, against ${r.n}</p><p>Tap what they rolled:</p>${faces('rl','die')}`}<div class="row" style="margin-top:10px">${RB('Cancel','close')}</div></div>`};
 const dice=()=>`<div class="dg">${D[d.s].map((q,j)=>`<div class="use"><b>${q[0]}</b><br>${tag(q[1])}<p>${q[2]}</p>${q[3]?(d.roll&&d.roll.q===j?panel():RB('Roll for this','o'+j)):''}</div>`).join('')}<div class="use"><b>They try something else risky</b><br>${tag('d')}<p>Pick the attribute that fits. Most things are 6, very hard things are 7.</p>${d.roll&&d.roll.q==='x'?panel():`<div class="row">${RB('Roll against 6','x6')}${RB('Roll against 7','x7')}</div>`}</div></div><button data-a="ex" style="margin-top:8px">See how it could play out</button>`;
 const foe=()=>{const k=d.s;return `${fight()}<p style="margin:14px 0 6px">Correct the health by hand:</p><div class="row"><button data-a="hit" data-v="1">−1</button><button data-a="hit" data-v="-1">+1</button></div>`};
 // Each step: [title, content, wide]
@@ -405,6 +407,7 @@ const drop=on=>{$('drop').hidden=!on;if(on)wake();else if(document.fullscreenEle
 let idle;const wake=()=>{$('drop').classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!$('bbar').contains(document.activeElement)||!document.activeElement.matches(':focus-visible'))$('drop').classList.add('idle')},3000)};
 const bk={prev(){if(d.s)act.scene(d.s-1)},next(){if(d.s<6)act.scene(d.s+1)},text(){pan=pan==='text'?'':'text';back()},rid(){pan=pan==='rid'?'':'rid';back()},hand(){if(S[d.s].hand||d.s===2){pan=pan==='hand'?'':'hand';back()}},time(){if(S[d.s].time)act.time()},full(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})},exit(){pan='';drop(false);back()}};
 const mine=()=>{const g=GEAR[3],c=d.c[3],dots=[0,1,2,3,4].map(j=>`<i class="${j<c?'on':''}"></i>`).join(''),bag=SHOP.filter(z=>g.items[z[0]]>0),k=d.s;
+ $('meb').hidden=!inP(3)||!!TX.party;
  $('meb').innerHTML=`<b>Jamison</b><span class="chips">${dots}</span><span>${g.gold} gold</span>`;$('meb').setAttribute('aria-label',`My hero, Jamison: ${c} of 5 chips, ${g.gold} gold`);
  if(!$('me').open)return;
  $('mei').innerHTML=`<div class="chips" aria-label="${c} of 5 chips">${dots}</div><div class="row"><button data-a="chip" data-i="3" data-v="-1" ${c?'':'disabled'}>Lose a chip</button><button data-a="chip" data-i="3" data-v="1" ${c>4?'disabled':''}>Gain a chip</button></div>
@@ -430,20 +433,20 @@ const draw=()=>{if(campOn!==d.camp)useCamp(d.camp);
  $('wm').innerHTML=sig(k);
  $('head').innerHTML=`<div class="kick">${sig(k)}<div><p class="where" style="margin:0 0 4px">${TX.ch}: ${TX.title}</p><h1>${x.n}</h1><p><span class="where">${R[k].r}</span> (${R[k].h}), about ${x.m} minutes</p></div></div><div class="row"><button class="go" data-a="drop">Open backdrop</button><button data-a="show">Reading view</button></div>`;
  $('scene').innerHTML=`<div class="know">${KNOW[k]}</div><div class="flow">${list.map((q,i)=>`<article id="st${i}" class="st${q[2]?' w':''}${done.includes(i)?' did':''}${i===cur?' now':''}"><header><span class="num">${i+1}</span><h2>${q[0]}</h2></header><div>${q[1]}</div><footer><button data-a="tick" data-v="${i}" ${i===cur?'class="go"':''}>${done.includes(i)?'Open again':'Done'}</button></footer></article>`).join('')}</div>
- <aside class="side">${d.end?`<div class="box"><h3>Time left</h3><span class="big clk">${clock(left())}</span></div>`:''}<div class="box"><h3>Party</h3><div class="strip">${H.map((q,i)=>`<b>${q[0]}</b><b>${d.c[i]} / 5</b><button data-a="chip" data-i="${i}" data-v="-1" aria-label="${q[0]} loses a chip" ${d.c[i]?'':'disabled'}>−</button><button data-a="chip" data-i="${i}" data-v="1" aria-label="${q[0]} gains a chip" ${d.c[i]>4?'disabled':''}>+</button>`).join('')}</div><button data-a="undo" style="margin-top:12px" ${d.u.length?'':'disabled'}>Undo</button></div>
+ <aside class="side">${d.end?`<div class="box"><h3>Time left</h3><span class="big clk">${clock(left())}</span></div>`:''}<div class="box"><h3>Party</h3><div class="strip">${H.map((q,i)=>!inP(i)?'':`<b>${q[0]}</b><b>${d.c[i]} / 5</b><button data-a="chip" data-i="${i}" data-v="-1" aria-label="${q[0]} loses a chip" ${d.c[i]?'':'disabled'}>−</button><button data-a="chip" data-i="${i}" data-v="1" aria-label="${q[0]} gains a chip" ${d.c[i]>4?'disabled':''}>+</button>`).join('')}</div><button data-a="undo" style="margin-top:12px" ${d.u.length?'':'disabled'}>Undo</button></div>
  <div class="box"><h3>Relics</h3>${Object.keys(d.rel).length?`<p>Each adds 1 to any one 1–6 roll, once, even after seeing it. Tap to spend.</p><div class="row">${Object.keys(d.rel).map(i=>`<button data-a="spend" data-v="${i}" ${d.rel[i]===2?'disabled':''}>${NM[i]}${d.rel[i]===2?': spent':''}</button>`).join('')}</div>`:'<p style="margin:0">None yet. They win one by solving a riddle.</p>'}</div>
  <div class="box"><h3>Dice at a glance</h3><p>${tag('d')}<br>Risky action. Add the attribute. Match or beat 6, or 7 if hard.</p><p>${tag('t')}<br>After a fail, if they choose.</p><p style="margin:0">${tag('c')}<br>Fights only, after each turn.</p></div></aside>
  <section class="next">${k<6?`<h2>Coming next: ${R[k+1].r}</h2><div class="cols"><div><h3>Prepare</h3><p>The <b>${R[k+1].h}</b>. ${R[k+1].set}</p></div><div><h3>Understand</h3><p>${NEXT[k][0]}</p><p>${NEXT[k][1]}</p></div><div><h3>Say as you walk there</h3><p>${NEXT[k][2]}</p><p>First read <b>Carry the story on</b>, the last step above.</p><button data-a="scene" data-v="${k+1}" class="go">Go to ${R[k+1].r}</button></div></div>`:TX.end7}</section>`;
  back();
  $('tart').innerHTML=A[k];
  $('ttext').innerHTML=`<h1>${x.n}</h1><p class="where">${R[k].r}</p>${paras(x.read)}<div class="hand">${rid(k)}</div>${x.hand?`<div class="hand">${x.hand}</div>`:''}`;
- $('heroes').innerHTML=H.map((q,i)=>`<div class="hero"><h2>${q[1]}</h2><div>${q[0]}. ${q[2]}. ${q[3]}.</div>${TX.now[i]?`<p style="margin:8px 0 0">${TX.now[i]}</p>`:''}<div class="stats">${AT.map((a,j)=>`<span><b>${atr(i,j)}</b>${a}</span>`).join('')}</div><div class="chips" aria-label="${d.c[i]} of 5 chips">${[0,1,2,3,4].map(j=>`<i class="${j<d.c[i]?'on':''}"></i>`).join('')}</div><div class="row"><button data-a="chip" data-i="${i}" data-v="-1" ${d.c[i]?'':'disabled'}>Lose a chip</button><button data-a="chip" data-i="${i}" data-v="1" ${d.c[i]>4?'disabled':''}>Gain a chip</button>${d.c[i]?'':`<button class="go" data-a="chip" data-i="${i}" data-v="2">Revive with 2</button>`}${i===3?`<button data-a="heal" ${d.heal[k]||!d.c[3]?'disabled':''}>${d.heal[k]?'Heal used this scene':'Heal a friend: +2'}</button>`:''}</div></div>`).join('');
+ $('heroes').innerHTML=H.map((q,i)=>!inP(i)?`<div class="hero"><h2>${q[1]}</h2><div>${q[0]}. Narrator.</div><p style="margin:8px 0 0">${TX.now[i]}</p></div>`:`<div class="hero"><h2>${q[1]}</h2><div>${q[0]}. ${q[2]}. ${q[3]}.</div>${TX.now[i]?`<p style="margin:8px 0 0">${TX.now[i]}</p>`:''}<div class="stats">${AT.map((a,j)=>`<span><b>${atr(i,j)}</b>${a}</span>`).join('')}</div><div class="chips" aria-label="${d.c[i]} of 5 chips">${[0,1,2,3,4].map(j=>`<i class="${j<d.c[i]?'on':''}"></i>`).join('')}</div><div class="row"><button data-a="chip" data-i="${i}" data-v="-1" ${d.c[i]?'':'disabled'}>Lose a chip</button><button data-a="chip" data-i="${i}" data-v="1" ${d.c[i]>4?'disabled':''}>Gain a chip</button>${d.c[i]?'':`<button class="go" data-a="chip" data-i="${i}" data-v="2">Revive with 2</button>`}${i===3?`<button data-a="heal" ${d.heal[k]||!d.c[3]?'disabled':''}>${d.heal[k]?'Heal used this scene':'Heal a friend: +2'}</button>`:''}</div></div>`).join('');
  $('chap').innerHTML=(TX.tale.length?`<details><summary>The story so far</summary>${TX.tale.map(q=>`<p>${q}</p>`).join('')}</details>`:'')+`<p>Each chapter keeps its own progress. Chips, gold and items stay with the heroes.</p><div class="row">${[1,2].map(n=>`<button data-a="camp" data-v="${n}" ${n===d.camp?'class="go" aria-pressed="true"':''}>${n}. ${CAMP[n].TX.title}</button>`).join('')}</div>`;
  $('gl').innerHTML=games();
- $('mkp').innerHTML=H.map((q,i)=>`<div class="gd"><b>${q[0]}</b><b class="gn">${GEAR[i].gold}</b>${[-1,1,5].map(n=>`<button data-gold="${n}" data-i="${i}" aria-label="${q[0]} ${n>0?'gains':'loses'} ${Math.abs(n)} gold">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>`).join('')+'<div class="row" style="margin-top:12px"><button class="go" data-gold="5">Give everyone 5</button><button data-gold="1">Give everyone 1</button></div>';
- $('mkw').innerHTML=H.map((q,i)=>`<button data-who="${i}" ${i===buyer?'class="go" aria-pressed="true"':''}>${q[0]}</button>`).join('');$('mks').innerHTML=shopHTML(GEAR[buyer],d.c[buyer]);const mo=$('me').open;showFig($('fig'),mo?3:buyer,GEAR[mo?3:buyer].items,mo||d.tab==='market');mine();
+ $('mkp').innerHTML=H.map((q,i)=>!inP(i)?'':`<div class="gd"><b>${q[0]}</b><b class="gn">${GEAR[i].gold}</b>${[-1,1,5].map(n=>`<button data-gold="${n}" data-i="${i}" aria-label="${q[0]} ${n>0?'gains':'loses'} ${Math.abs(n)} gold">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div>`).join('')+'<div class="row" style="margin-top:12px"><button class="go" data-gold="5">Give everyone 5</button><button data-gold="1">Give everyone 1</button></div>';
+ $('mkw').innerHTML=H.map((q,i)=>!inP(i)?'':`<button data-who="${i}" ${i===buyer?'class="go" aria-pressed="true"':''}>${q[0]}</button>`).join('');$('mks').innerHTML=shopHTML(GEAR[buyer],d.c[buyer]);const mo=$('me').open;showFig($('fig'),mo?3:buyer,GEAR[mo?3:buyer].items,mo||d.tab==='market');mine();
  $('undo').disabled=!d.u.length;save()};
-const pay=(t,f)=>{const o=H.map((q,i)=>[`${q[0]} (${d.c[i]})`,i]).filter(q=>d.c[q[1]]>1),w=H.map((q,i)=>i).filter(i=>own(GEAR[i],'scroll'));ask(o.length||w.length?t:'Nobody has a chip to spare.',[...w.map(i=>[`${H[i][0]}’s scroll (free)`,()=>{mark();spendItem(i,'scroll');f();draw()}]),...o.map(([l,i])=>[l,()=>{mark();d.c[i]--;f();draw()}])])};
+const pay=(t,f)=>{const o=H.map((q,i)=>[`${q[0]} (${d.c[i]})`,i]).filter(q=>inP(q[1])&&d.c[q[1]]>1),w=PT().filter(i=>own(GEAR[i],'scroll'));ask(o.length||w.length?t:'Nobody has a chip to spare.',[...w.map(i=>[`${H[i][0]}’s scroll (free)`,()=>{mark();spendItem(i,'scroll');f();draw()}]),...o.map(([l,i])=>[l,()=>{mark();d.c[i]--;f();draw()}])])};
 // Games tab: [stage, name, objects, what it is, objective, if they win, if they lose]
 let GM=[
 [0,'Choose your hero object','Anything in the house','Each player finds one object that stands for their hero tonight.','Be back with an object within 2 minutes.','They introduce their hero with it.','Nothing is lost. They pick whatever is nearest.'],
@@ -468,6 +471,7 @@ const CAMP={1:{S,R,G,D,E,A,NM,OATH,FOUND,LINK,F,KNOW,NEXT,STEP,OPEN,HORN,GM,OBJ,
 /*CHAPTER2*/
 let campOn=0;
 const useCamp=n=>{campOn=n;({S,R,G,D,E,A,NM,OATH,FOUND,LINK,F,KNOW,NEXT,STEP,OPEN,HORN,GM,OBJ,WH,TX,LINES}=CAMP[n]);pan='';delete $('art').dataset.k;delete $('bart').dataset.k;
+ $('wt').innerHTML=PT().filter(i=>TX.party||i<3).map(i=>`<option value="${i}">${H[i][0]}</option>`).join('');buyer=TX.party?0:3;
  $('exl').innerHTML=E.map((q,i)=>`<div class="ex" id="ex${i}"><h2>${i+1}. ${S[i].n}</h2><p class="where">${R[i].r}</p>${q.l.map(l=>`<div class="ln"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}<div class="out"><div class="box"><h3>If it goes well</h3>${q.b}</div><div class="box"><h3>If it goes badly</h3>${q.w}</div><div class="box"><h3>What they can gain</h3>${q.p}</div></div></div>`).join('');
  $('route').innerHTML=R.map((q,i)=>`<li><b>${q.r}:</b> ${q.h}, for ${S[i].n}</li>`).join('')};
 // Each chapter keeps its own progress in d.sv. Chips, gold and items belong to the heroes, so they carry over.
@@ -490,17 +494,17 @@ const act={
  ex(){d.tab='examples';draw();$('ex'+d.s).scrollIntoView()},
  tick(v){const a=d.done[d.s]||[],i=+v,on=!a.includes(i);d.done[d.s]=on?[...a,i]:a.filter(z=>z!==i);draw();const n=on?document.querySelector('.st.now'):$('st'+i);if(n)n.scrollIntoView({block:'center',behavior:'smooth'})},
  camp(v){if(+v===d.camp)return;ask(`Open ${CAMP[v].TX.title}? Your place in this chapter is kept.`,[['Open it',()=>{toCamp(+v);draw();scrollTo(0,0)}]])},
- setout(){mark();d.c=[3,5,5,5];draw()},
+ setout(){mark();d.c=[3,5,d.c[2],5];draw()},
  rest(){mark();d.c=[5,5,5,5];draw()},
  rel(v){mark();d.rel[v]=1;draw()},
  spend(v){mark();d.rel[v]=2;draw()},
  undo(){$('undo').click()},
  hit(v){mark();d.hp[d.s]=Math.min(S[d.s].hp,Math.max(0,d.hp[d.s]-v));draw()},
- lead(){mark();d.lead[d.s]=H[Math.floor(Math.random()*3)][0];draw()},
+ lead(){mark();d.lead[d.s]=H[PT()[Math.floor(Math.random()*3)]][0];draw()},
  call(){const i=H.findIndex(q=>q[0]===d.lead[d.s]);if(d.c[i]<2)return ask(`${H[i][0]} can’t spend their last chip.`,[]);ask(`Spend 1 of ${H[i][0]}’s chips to call in a friend?`,[['Spend it',()=>{mark();d.c[i]--;draw()}]])},
  hint(){pay('Who pays 1 chip for the hint?',()=>{d.hint[d.s]=(d.hint[d.s]||0)+1})},
  chip(v,i){mark();d.c[i]=Math.min(5,Math.max(0,d.c[i]+ +v));draw()},
- heal(){ask('Who does Brother Jamison heal?',H.slice(0,3).map((q,i)=>[`${q[0]} (${d.c[i]})`,()=>{mark();d.c[i]=Math.min(5,d.c[i]+2);d.heal[d.s]=1;draw()}]))},
+ heal(){ask('Who does Brother Jamison heal?',PT().filter(i=>i!==3).map(i=>[`${H[i][0]} (${d.c[i]})`,()=>{mark();d.c[i]=Math.min(5,d.c[i]+2);d.heal[d.s]=1;draw()}]))},
  time(){if(d.end){d.left=left();d.end=0}else d.end=Date.now()+(d.left||S[d.s].time*60)*1000;draw()},
  retime(){d.end=0;d.left=0;draw()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v,+b.dataset.i)});
